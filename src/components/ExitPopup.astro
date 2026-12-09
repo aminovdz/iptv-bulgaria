@@ -1,0 +1,106 @@
+---
+import { X, Gift, MessageCircle } from 'lucide-astro';
+import { buildWhatsAppLink, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+const offerHref = buildWhatsAppLink(
+  isEn
+    ? 'Hello, I want to claim the offer: Subscribe now and get 1 month FREE!'
+    : 'Здравейте, искам да се възползвам от офертата: Абонамент + 1 месец БЕЗПЛАТНО!'
+);
+---
+
+<div
+  id="exit-popup-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="exit-popup-title"
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+>
+  <div class="relative w-full max-w-md rounded-3xl bg-zinc-900 border border-primary/40 p-7 shadow-[0_0_60px_rgba(16,185,129,0.25)] text-center">
+    <button
+      id="exit-popup-close"
+      type="button"
+      aria-label={isEn ? 'Close modal' : 'Затвори прозореца'}
+      class="absolute top-4 right-4 p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+    >
+      <X class="w-4 h-4" />
+    </button>
+
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-4">
+      <Gift class="w-7 h-7" />
+    </div>
+
+    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-extrabold uppercase tracking-wider mb-3">
+      {isEn ? 'Exclusive Offer Before You Leave' : 'Ексклузивна оферта преди да си тръгнете'}
+    </span>
+
+    <h3 id="exit-popup-title" class="text-2xl font-extrabold text-white mb-2">
+      {isEn
+        ? 'Subscribe now and get 1 month free!'
+        : 'Абонирайте се сега и получете 1 месец БЕЗПЛАТНО!'}
+    </h3>
+
+    <p class="text-sm text-zinc-300 leading-relaxed mb-6">
+      {isEn
+        ? 'Message us on WhatsApp right now and activate your 4K IPTV Bulgaria plan from 5 EUR with a bonus free month and 24-hour guarantee.'
+        : 'Пишете ни в WhatsApp точно сега и активирайте своя 4K IPTV Bulgaria план от 5 EUR с допълнителен бонус месец и 24-часова гаранция.'}
+    </p>
+
+    <a
+      href={offerHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-zinc-950 font-extrabold text-sm shadow-[0_0_25px_rgba(16,185,129,0.4)] hover:bg-emerald-400 transition-all"
+    >
+      <MessageCircle class="w-5 h-5" />
+      <span>{isEn ? 'Claim 1 Free Month on WhatsApp' : 'Вземи 1 Месец Безплатно по WhatsApp'}</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const EXIT_KEY = 'iptvbg_exit_popup_ts';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const modal = document.getElementById('exit-popup-modal');
+  const closeBtn = document.getElementById('exit-popup-close');
+
+  function canShowExit() {
+    try {
+      const last = Number(localStorage.getItem(EXIT_KEY) || 0);
+      return Date.now() - last > DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  function showExit() {
+    if (!modal || !canShowExit()) return;
+    try {
+      localStorage.setItem(EXIT_KEY, String(Date.now()));
+    } catch {}
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function hideExit() {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+  }
+
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY <= 10) {
+      showExit();
+    }
+  });
+
+  closeBtn?.addEventListener('click', hideExit);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) hideExit();
+  });
+</script>

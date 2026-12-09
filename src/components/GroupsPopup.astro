@@ -1,0 +1,93 @@
+---
+import { X, Send, MessageCircle, Crown } from 'lucide-astro';
+import { SITE_CONFIG, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<div
+  id="groups-popup-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="groups-popup-title"
+  class="fixed bottom-24 left-4 z-50 hidden w-80 sm:w-96 rounded-2xl backdrop-blur-xl bg-zinc-900/95 border border-zinc-700/80 p-5 shadow-2xl"
+>
+  <button
+    id="groups-popup-close"
+    type="button"
+    aria-label={isEn ? 'Close invite' : 'Затвори поканата'}
+    class="absolute top-3 right-3 p-1.5 rounded-full bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+  >
+    <X class="w-4 h-4" />
+  </button>
+
+  <div class="flex items-start gap-3 mb-3">
+    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+      <Crown class="w-5 h-5" />
+    </div>
+    <div>
+      <h3 id="groups-popup-title" class="text-base font-extrabold text-white">
+        {isEn ? 'Welcome Bonus: +1 Month FREE!' : 'Добре дошли! +1 Месец БОНУС!'}
+      </h3>
+      <p class="text-xs text-zinc-400 mt-0.5">
+        {isEn
+          ? 'Join our official Telegram or WhatsApp channel/group after subscribing to claim your welcome +1 month bonus!'
+          : 'Присъединете се към нашия Telegram или WhatsApp канал/група след абонамент и получете +1 месец БОНУС!'}
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 mt-4">
+    <a
+      href={SITE_CONFIG.contact.telegramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold hover:bg-sky-500/25 transition-colors"
+    >
+      <Send class="w-3.5 h-3.5" />
+      <span>Telegram VIP</span>
+    </a>
+    <a
+      href={SITE_CONFIG.contact.whatsappChannelUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+    >
+      <MessageCircle class="w-3.5 h-3.5" />
+      <span>{isEn ? 'WhatsApp Channel' : 'WhatsApp Канал'}</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const GROUPS_KEY = 'iptvbg_groups_popup_ts';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const gModal = document.getElementById('groups-popup-modal');
+  const gClose = document.getElementById('groups-popup-close');
+
+  function canShowGroups() {
+    try {
+      const last = Number(localStorage.getItem(GROUPS_KEY) || 0);
+      return Date.now() - last > DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  setTimeout(() => {
+    if (!gModal || !canShowGroups()) return;
+    try {
+      localStorage.setItem(GROUPS_KEY, String(Date.now()));
+    } catch {}
+    gModal.classList.remove('hidden');
+  }, 18000);
+
+  gClose?.addEventListener('click', () => {
+    gModal?.classList.add('hidden');
+  });
+</script>

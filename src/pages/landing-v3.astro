@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import LiveScores from '../components/LiveScores.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import CitiesList from '../components/CitiesList.astro';
+import FAQSection, { DEFAULT_FAQS } from '../components/FAQSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  lang="bg"
+  type="product"
+  title={`Българска телевизия онлайн за Smart TV в 4K (IPTV BG) | ${SITE_CONFIG.brandName}`}
+  description="Инсталирайте IPTV Bulgaria на Samsung, LG, Android TV или Firestick за 2 минути. Работи в България и по целия свят без VPN — 35 EUR/год."
+  faqs={DEFAULT_FAQS}
+>
+  <StickyHeader lang="bg" />
+  <main>
+    <Hero
+      lang="bg"
+      headline="Българска Телевизия Онлайн за Smart TV — 4K Качество Навсякъде по Света"
+      subheadline="Без кабели, без антени и без договори. Настройте вашия телевизор или Firestick за по-малко от 2 минути и гледайте в Ultra HD от 5 EUR/мес."
+      badgeText="Smart TV & Диаспора • Работи без VPN"
+    />
+    <LiveScores lang="bg" />
+    <FeatureGrid lang="bg" />
+    <ReferralBanner lang="bg" />
+    <PricingCard lang="bg" />
+    <ProcessSteps lang="bg" />
+    <SupportedDevices lang="bg" />
+    <UserReviewsSection lang="bg" />
+    <CitiesList lang="bg" />
+    <FAQSection lang="bg" faqs={DEFAULT_FAQS} />
+    <ContactForm lang="bg" />
+  </main>
+  <Footer lang="bg" />
+  <ExitPopup lang="bg" />
+  <GroupsPopup lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+  <SocialPopup lang="bg" />
+</Layout>

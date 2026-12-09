@@ -1,0 +1,114 @@
+---
+import { HelpCircle, Plus } from 'lucide-astro';
+import type { Lang } from '../config/site';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const DEFAULT_FAQS: FaqItem[] = [
+  {
+    question: 'Колко бързо получавам достъп след поръчка в IPTV Bulgaria?',
+    answer:
+      'Активирането е мигновено. Обикновено получавате своите M3U и Xtream Codes данни директно в WhatsApp до 2 минути след потвърждаване на поръчката.',
+  },
+  {
+    question: 'Какво включва Anti-Freeze™ технологията за спорт на живо?',
+    answer:
+      'Нашата Anti-Freeze™ инфраструктура автоматично пренасочва видеопотока през най-близкия и най-малко натоварен европейски сървър, което елиминира буферинга по време на дерби мачове от Първа лига и Шампионска лига.',
+  },
+  {
+    question: 'Има ли гаранция за връщане на парите?',
+    answer:
+      'Да! Всеки абонамент (от 5 EUR до 35 EUR) разполага с ясна 24-часова гаранция за възстановяване на сумата, в случай че услугата не отговаря на вашите технически изисквания.',
+  },
+  {
+    question: 'Трябва ли ми VPN, за да гледам от чужбина или в България?',
+    answer:
+      'Не. Сървърите ни работят свободно както в България, така и в цяла Европа, Великобритания, САЩ и Канада без нужда от допълнителен VPN софтуер.',
+  },
+  {
+    question: 'На какви устройства мога да инсталирам IPTV абонамента?',
+    answer:
+      'Услугата е съвместима с всички Smart TV (Samsung, LG, Sony, Philips), Android TV боксове, Amazon Fire TV Stick, Apple TV, смартфони, таблети, MAG устройства и компютри.',
+  },
+  {
+    question: 'Каква интернет скорост е необходима за 4K Ultra HD стрийминг?',
+    answer:
+      'За Full HD потоци са достатъчни 15 Mbps, а за безпроблемно 4K Ultra HD и 60fps спортно предаване препоръчваме стабилна връзка от поне 25 Mbps.',
+  },
+];
+
+export const DEFAULT_FAQS_EN: FaqItem[] = [
+  {
+    question: 'How fast do I receive access after ordering IPTV Bulgaria?',
+    answer:
+      'Activation is instant. You receive your M3U and Xtream Codes credentials directly on WhatsApp within 2 minutes of confirmation.',
+  },
+  {
+    question: 'How does Anti-Freeze™ technology help during live sports?',
+    answer:
+      'Our Anti-Freeze™ infrastructure automatically routes streams through the nearest low-load European edge node, eliminating buffering during Bulgarian First League and Champions League derbies.',
+  },
+  {
+    question: 'Is there a money-back guarantee?',
+    answer:
+      'Yes. Every plan (from 5 EUR/month up to 35 EUR/year) includes a strict 24-hour money-back guarantee if the service does not meet your technical expectations.',
+  },
+  {
+    question: 'Do I need a VPN to stream IPTV BG abroad or inside Bulgaria?',
+    answer:
+      'No. Our servers work seamlessly inside Bulgaria as well as across Europe, the UK, USA, and Canada without requiring any extra VPN software.',
+  },
+  {
+    question: 'Which devices support IPTV Bulgaria?',
+    answer:
+      'It works on all Smart TVs (Samsung, LG, Sony, Philips), Android TV boxes, Amazon Fire TV Stick, Apple TV, smartphones, tablets, MAG boxes, and PC/Mac.',
+  },
+  {
+    question: 'What internet speed is required for 4K Ultra HD streaming?',
+    answer:
+      '15 Mbps is enough for Full HD, while at least 25 Mbps is recommended for smooth 4K Ultra HD and 60fps live sports.',
+  },
+];
+
+interface Props {
+  lang?: Lang;
+  faqs?: FaqItem[];
+  title?: string;
+}
+
+const { lang = 'bg', faqs, title } = Astro.props;
+const isEn = lang === 'en';
+const items = faqs || (isEn ? DEFAULT_FAQS_EN : DEFAULT_FAQS);
+const heading = title || (isEn ? 'Frequently Asked Questions' : 'Често задавани въпроси');
+---
+
+<section id="faq" class="py-16 sm:py-24 px-4">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-3">
+        <HelpCircle class="w-3.5 h-3.5" />
+        {isEn ? 'FAQ' : 'Въпроси и отговори'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        {heading}
+      </h2>
+    </div>
+
+    <div class="border border-zinc-800 rounded-2xl divide-y divide-zinc-800 overflow-hidden bg-zinc-900/50 backdrop-blur-md">
+      {items.map((faq) => (
+        <details class="group hover:bg-zinc-900/80 transition-colors">
+          <summary class="cursor-pointer px-6 py-5 font-bold text-white flex items-center justify-between gap-4 list-none">
+            <h3 class="text-base sm:text-lg font-bold text-left">{faq.question}</h3>
+            <Plus class="w-5 h-5 text-primary shrink-0 group-open:rotate-45 transition-transform duration-300" />
+          </summary>
+          <div class="px-6 pb-5 pt-1 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

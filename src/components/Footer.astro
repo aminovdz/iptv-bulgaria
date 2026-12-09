@@ -1,0 +1,159 @@
+---
+import { Tv, Mail, MessageCircle, Send, MapPin } from 'lucide-astro';
+import { SITE_CONFIG, TARGET_CITIES, COMPETITORS, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const homeHref = isEn ? '/en' : '/';
+---
+
+<footer class="border-t border-zinc-800/80 bg-zinc-950 pt-16 pb-10 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
+      <!-- Brand & Contacts -->
+      <div class="space-y-4">
+        <a href={homeHref} class="inline-flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-primary/40 flex items-center justify-center">
+            <Tv class="w-5 h-5 text-primary" />
+          </div>
+          <span class="font-extrabold text-white text-lg">
+            IPTV <span class="text-primary">BULGARIA</span>
+          </span>
+        </a>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          {isEn
+            ? 'Leading 4K Ultra HD streaming platform for Bulgarian live TV, live sports, and cinema releases with Anti-Freeze™ technology and 99.9% uptime.'
+            : 'Водеща стрийминг платформа за 4K Ultra HD българска телевизия онлайн, спорт на живо и кино премиери с Anti-Freeze™ технология и 99.9% ъптайм.'}
+        </p>
+
+        <div class="space-y-2 text-sm text-zinc-300">
+          <a href={`mailto:${SITE_CONFIG.contact.emailPrimary}`} class="flex items-center gap-2 hover:text-primary transition-colors">
+            <Mail class="w-4 h-4 text-primary shrink-0" />
+            <span>{SITE_CONFIG.contact.emailPrimary}</span>
+          </a>
+          <a href={`mailto:${SITE_CONFIG.contact.emailSecondary}`} class="flex items-center gap-2 hover:text-primary transition-colors">
+            <Mail class="w-4 h-4 text-primary shrink-0" />
+            <span>{SITE_CONFIG.contact.emailSecondary}</span>
+          </a>
+          <div class="flex items-start gap-2 text-zinc-400">
+            <MapPin class="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>{isEn ? SITE_CONFIG.contact.addressEn : SITE_CONFIG.contact.address}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a
+            href={SITE_CONFIG.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/25 transition-colors"
+          >
+            <MessageCircle class="w-3.5 h-3.5" />
+            {isEn ? 'WhatsApp Support' : 'WhatsApp Поддръжка'}
+          </a>
+          <a
+            href={SITE_CONFIG.contact.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-semibold hover:bg-sky-500/25 transition-colors"
+          >
+            <Send class="w-3.5 h-3.5" />
+            {isEn ? 'Telegram Channel' : 'Telegram Канал'}
+          </a>
+          <a
+            href={SITE_CONFIG.contact.whatsappChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold hover:border-primary/50 transition-colors"
+          >
+            <MessageCircle class="w-3.5 h-3.5 text-primary" />
+            {isEn ? 'WhatsApp Channel' : 'WhatsApp Канал'}
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation & Cities -->
+      <div>
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">
+          {isEn ? 'Navigation & Cities' : 'Навигация и Градове'}
+        </h3>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          <li><a href={homeHref} class="hover:text-primary transition-colors">{isEn ? 'Home' : 'Начало'}</a></li>
+          <li><a href={`${homeHref}#pricing`} class="hover:text-primary transition-colors">{isEn ? 'Pricing & Plans' : 'Цени и Планове'}</a></li>
+          <li><a href={`${prefix}/livescore`} class="hover:text-primary transition-colors">{isEn ? 'Live Scores (Match Center)' : 'Мачове на живо (Match Center)'}</a></li>
+          <li><a href={`${prefix}/guides`} class="hover:text-primary transition-colors">{isEn ? 'Guides & Setup' : 'Ръководства и Настройки'}</a></li>
+          <li><a href={`${prefix}/referral`} class="hover:text-primary transition-colors">{isEn ? 'Refer a Friend (1 Free Month)' : 'Препоръчай приятел (1 мес. безплатно)'}</a></li>
+          {TARGET_CITIES.map((city) => (
+            <li>
+              <a href={`${prefix}/locations/${city.slug}`} class="hover:text-primary transition-colors">
+                IPTV {isEn ? city.nameEn : city.nameBg}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Comparisons & Legal -->
+      <div>
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">
+          {isEn ? 'Comparisons & Legal' : 'Сравнения и Правна Информация'}
+        </h3>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          {COMPETITORS.map((comp) => (
+            <li>
+              <a href={`${prefix}/compare/iptv-bulgaria-vs-${comp.slug}`} class="hover:text-primary transition-colors">
+                IPTV Bulgaria vs {comp.name}
+              </a>
+            </li>
+          ))}
+          <li class="pt-2 border-t border-zinc-900">
+            <a href={`${prefix}/privacy`} class="hover:text-primary transition-colors">
+              {isEn ? 'Privacy Policy' : 'Политика за поверителност'}
+            </a>
+          </li>
+          <li><a href={`${prefix}/terms`} class="hover:text-primary transition-colors">{isEn ? 'Terms of Service' : 'Общи условия'}</a></li>
+          <li><a href={`${prefix}/refund`} class="hover:text-primary transition-colors">{isEn ? 'Refund Policy (24h Only)' : 'Политика за възстановяване (24 ч.)'}</a></li>
+          <li><a href={`${prefix}/dmca`} class="hover:text-primary transition-colors">{isEn ? 'DMCA Policy' : 'DMCA Политика'}</a></li>
+          <li><a href={`${prefix}/disclaimer`} class="hover:text-primary transition-colors">{isEn ? 'Disclaimer' : 'Отказ от отговорност'}</a></li>
+          <li><a href={`${prefix}/contact`} class="hover:text-primary transition-colors">{isEn ? 'Contact' : 'Контакти'}</a></li>
+        </ul>
+      </div>
+
+      <!-- Flame Map Embed (Local SEO Trust Signal) -->
+      <div>
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-4">
+          {isEn ? 'Sofia Location (Flame Map)' : 'Локация София (Flame Map)'}
+        </h3>
+        <div class="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-lg">
+          <iframe
+            title="IPTV Bulgaria Sofia Map"
+            src={SITE_CONFIG.contact.googleMapsEmbedUrl}
+            class="w-full h-44 border-0 flame-map-iframe"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
+          {isEn ? 'Registered address:' : 'Регистриран адрес:'}{' '}
+          <strong class="text-zinc-200">{isEn ? SITE_CONFIG.contact.addressEn : SITE_CONFIG.contact.address}</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>
+        © {new Date().getFullYear()} {SITE_CONFIG.brandName}. {isEn ? 'All rights reserved.' : 'Всички права запазени.'}
+      </p>
+      <p class="text-center sm:text-right max-w-xl">
+        {isEn
+          ? 'Disclaimer: IPTV Bulgaria provides technical streaming infrastructure and player compatibility. All device trademarks belong to their respective owners.'
+          : 'Отказ от отговорност: IPTV Bulgaria предоставя техническа стрийминг инфраструктура и плейър съвместимост. Всички споменати устройства са собственост на съответните им производители.'}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,150 @@
+---
+import { Star, ShieldCheck, Zap, Tv, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-astro';
+import { SITE_CONFIG, buildWhatsAppLink, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+  headline?: string;
+  subheadline?: string;
+  badgeText?: string;
+  cityName?: string;
+}
+
+const {
+  lang = 'bg',
+  cityName,
+  headline,
+  subheadline,
+  badgeText,
+} = Astro.props;
+
+const isEn = lang === 'en';
+
+const finalHeadline =
+  headline ||
+  (isEn
+    ? 'IPTV BG & Bulgaria — Premium 4K Streaming Without Buffering'
+    : 'IPTV BG & България — Премиум 4K Стрийминг Без Насичане');
+
+const finalSubheadline =
+  subheadline ||
+  (isEn
+    ? 'Experience Bulgarian live streaming, live sports, premium football, and cinema releases with Ultra HD / 4K stability, 99.9% uptime, and Anti-Freeze™ technology. Instant activation from 5 EUR.'
+    : 'Насладете се на българска телевизия онлайн, спорт на живо, премиум футбол и кино премиери с Ultra HD / 4K стабилност, 99.9% ъптайм и Anti-Freeze™ технология. Мигновено активиране от 5 EUR.');
+
+const finalBadge =
+  badgeText ||
+  (isEn
+    ? '2026 Tech • Anti-Freeze™ & 4K Ultra HD'
+    : 'Технология 2026 • Anti-Freeze™ & 4K Ultra HD');
+
+const whatsappTrialHref = buildWhatsAppLink(
+  isEn
+    ? cityName
+      ? `Hello, I want a 24-hour IPTV Bulgaria test in ${cityName}.`
+      : 'Hello, I want to activate IPTV Bulgaria (plans from 5 EUR).'
+    : cityName
+      ? `Здравейте, искам 24-часов тест за IPTV Bulgaria в ${cityName}.`
+      : 'Здравейте, искам да активирам IPTV Bulgaria (планове от 5 EUR).'
+);
+---
+
+<section class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 px-4">
+  <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-primary/15 blur-[130px] rounded-full"></div>
+  <div class="pointer-events-none absolute top-20 right-0 w-72 h-72 bg-secondary/10 blur-[110px] rounded-full"></div>
+
+  <div class="relative max-w-6xl mx-auto text-center">
+    <!-- Verified Rating Pill -->
+    <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 backdrop-blur-md mb-6 shadow-lg">
+      <div class="flex items-center gap-0.5 text-amber-400">
+        <Star class="w-4 h-4 fill-amber-400" />
+        <Star class="w-4 h-4 fill-amber-400" />
+        <Star class="w-4 h-4 fill-amber-400" />
+        <Star class="w-4 h-4 fill-amber-400" />
+        <Star class="w-4 h-4 fill-amber-400" />
+      </div>
+      <span class="text-xs sm:text-sm font-bold text-white">
+        {SITE_CONFIG.rating.value}/5
+      </span>
+      <span class="text-xs text-zinc-400">
+        ({SITE_CONFIG.rating.count} {isEn ? 'verified reviews' : 'проверени отзива'})
+      </span>
+      <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-zinc-600"></span>
+      <span class="text-xs font-semibold text-primary">{finalBadge}</span>
+    </div>
+
+    <!-- Main H1 -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] max-w-4xl mx-auto mb-6">
+      {finalHeadline}
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-base sm:text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-9">
+      {finalSubheadline}
+    </p>
+
+    <!-- Primary CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+      <a
+        href={whatsappTrialHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-primary text-zinc-950 font-extrabold text-base shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:bg-emerald-400 hover:scale-105 transition-all duration-300"
+      >
+        <MessageCircle class="w-5 h-5" />
+        <span>{isEn ? 'Activate Now via WhatsApp' : 'Активирай Сега по WhatsApp'}</span>
+      </a>
+      <a
+        href="#pricing"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-zinc-900/90 border border-zinc-700 hover:border-primary/60 text-white font-bold text-base transition-all"
+      >
+        <span>
+          {isEn ? `Plans from 5 ${SITE_CONFIG.currency}` : `Виж Цени от 5 ${SITE_CONFIG.currency}`}
+        </span>
+        <ArrowRight class="w-4 h-4 text-primary" />
+      </a>
+    </div>
+
+    <!-- Trust Badges Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto">
+      <div class="backdrop-blur-md bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
+        <Tv class="w-5 h-5 text-primary shrink-0" />
+        <span class="text-xs sm:text-sm font-semibold text-zinc-200">
+          {isEn ? 'Ultra HD / 4K Stability' : 'Ultra HD / 4K Стабилност'}
+        </span>
+      </div>
+      <div class="backdrop-blur-md bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
+        <ShieldCheck class="w-5 h-5 text-primary shrink-0" />
+        <span class="text-xs sm:text-sm font-semibold text-zinc-200">
+          {isEn ? 'Anti-Freeze™ Technology' : 'Anti-Freeze™ Технология'}
+        </span>
+      </div>
+      <div class="backdrop-blur-md bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
+        <Zap class="w-5 h-5 text-amber-400 shrink-0" />
+        <span class="text-xs sm:text-sm font-semibold text-zinc-200">
+          {isEn ? 'Instant Activation' : 'Мигновено Активиране'}
+        </span>
+      </div>
+      <div class="backdrop-blur-md bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-center gap-2.5">
+        <CheckCircle2 class="w-5 h-5 text-emerald-400 shrink-0" />
+        <span class="text-xs sm:text-sm font-semibold text-zinc-200">
+          {isEn ? '99.9% Guaranteed Uptime' : '99.9% Гарантиран Ъптайм'}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Visual Showcase -->
+    <div class="mt-12 max-w-4xl mx-auto rounded-3xl overflow-hidden border border-zinc-800/90 shadow-[0_0_50px_rgba(16,185,129,0.12)]">
+      <img
+        src="/images/hero-4k-iptv.svg"
+        alt={isEn
+          ? 'IPTV Bulgaria 4K Ultra HD streaming interface on Smart TV with Anti-Freeze technology and live sports'
+          : 'IPTV Bulgaria 4K Ultra HD интерфейс за Smart TV с Anti-Freeze технология и спорт на живо'}
+        width="960"
+        height="540"
+        loading="eager"
+        class="w-full h-auto block"
+      />
+    </div>
+  </div>
+</section>

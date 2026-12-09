@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import StickyHeader from '../../../components/StickyHeader.astro';
+import CTASection from '../../../components/CTASection.astro';
+import Footer from '../../../components/Footer.astro';
+import FloatingWhatsApp from '../../../components/FloatingWhatsApp.astro';
+import { BookOpen, Clock, ArrowRight, CheckCircle2 } from 'lucide-astro';
+import { SITE_CONFIG } from '../../../config/site';
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.lang === 'en')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout
+  lang="en"
+  title={`IPTV BG & 4K Streaming Guides | ${SITE_CONFIG.brandName}`}
+  description={`Technical guides for Bulsatcom IPTV alternatives, IPTV BG Smart TV setup, and buffer-free 4K streaming from ${SITE_CONFIG.brandName}.`}
+>
+  <StickyHeader lang="en" />
+
+  <main class="max-w-7xl mx-auto px-4 py-14 sm:py-20">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+        <BookOpen class="w-3.5 h-3.5" />
+        2026 Knowledge Base
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+        IPTV BG & 4K Setup Guides
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base">
+        Step-by-step tutorials for Smart TV setup, eliminating buffering, and choosing a reliable IPTV subscription starting at 5 EUR.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      {guides.map((guide) => {
+        const slug = guide.id.replace(/^en-/, '');
+        return (
+          <article class="group backdrop-blur-md bg-zinc-900/75 border border-zinc-800 hover:border-primary/50 rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold">
+                  {guide.data.category}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs text-zinc-400">
+                  <Clock class="w-3.5 h-3.5" />
+                  {guide.data.readingTime} min
+                </span>
+              </div>
+
+              <h2 class="text-xl font-extrabold text-white group-hover:text-primary transition-colors mb-3 leading-snug">
+                <a href={`/en/guides/${slug}`}>{guide.data.title}</a>
+              </h2>
+
+              <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                {guide.data.quickSummary}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
+                <CheckCircle2 class="w-3.5 h-3.5" />
+                Expert Verified
+              </span>
+              <a
+                href={`/en/guides/${slug}`}
+                class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-emerald-300 transition-colors"
+              >
+                <span>Read Guide</span>
+                <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <CTASection lang="en" />
+  </main>
+
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>

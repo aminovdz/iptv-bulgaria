@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { SITE_CONFIG } from '../../config/site';
+---
+
+<Layout
+  lang="en"
+  title={`Privacy Policy | ${SITE_CONFIG.brandName}`}
+  description={`Privacy Policy for ${SITE_CONFIG.brandName}. Learn how we protect your personal information.`}
+>
+  <StickyHeader lang="en" />
+  <main class="max-w-4xl mx-auto px-4 py-16">
+    <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+      Legal Document
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Privacy Policy</h1>
+    <div class="prose prose-invert max-w-none text-zinc-300 space-y-6 text-sm sm:text-base leading-relaxed">
+      <p>
+        Last updated: December 2026. {SITE_CONFIG.brandName} respects your privacy and collects only the minimum information needed to activate and support your subscription.
+      </p>
+      <h2 class="text-xl font-bold text-white">1. Data We Collect</h2>
+      <p>
+        We only collect contact details you voluntarily submit (name, email, preferred device, or MAC address when portal activation is requested).
+      </p>
+      <h2 class="text-xl font-bold text-white">2. Local Storage</h2>
+      <p>
+        Our website uses browser <code>localStorage</code> solely to limit promotional popups to once every 24 hours per visitor.
+      </p>
+      <h2 class="text-xl font-bold text-white">3. Security & Third Parties</h2>
+      <p>
+        We never sell or share your personal details with third-party advertisers. All connections are secured with TLS encryption via Cloudflare.
+      </p>
+      <h2 class="text-xl font-bold text-white">4. Privacy Contact</h2>
+      <p>
+        For privacy inquiries, email{' '}
+        <a href={`mailto:${SITE_CONFIG.contact.emailPrimary}`} class="text-primary underline">{SITE_CONFIG.contact.emailPrimary}</a> or{' '}
+        <a href={`mailto:${SITE_CONFIG.contact.emailSecondary}`} class="text-primary underline">{SITE_CONFIG.contact.emailSecondary}</a>.
+      </p>
+    </div>
+  </main>
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>

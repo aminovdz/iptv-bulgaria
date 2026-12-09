@@ -1,0 +1,76 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import ServerSchema from '../components/seo/ServerSchema.astro';
+import type { Lang } from '../config/site';
+import '../styles/global.css';
+
+interface MatchEvent {
+  id: string;
+  league: string;
+  status: string;
+  isLive: boolean;
+  startDate?: string;
+  homeTeam: { name: string; logo: string; score: string };
+  awayTeam: { name: string; logo: string; score: string };
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  type?: 'home' | 'product' | 'article' | 'city' | 'livescore';
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  cityName?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  matches?: MatchEvent[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang = 'bg',
+  type = 'home',
+  image,
+  datePublished,
+  dateModified,
+  authorName,
+  cityName,
+  faqs = [],
+  matches = [],
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      lang={lang}
+      image={image}
+      type={type === 'article' ? 'article' : 'website'}
+      noindex={noindex}
+    />
+    <ServerSchema
+      type={type}
+      lang={lang}
+      title={title}
+      description={description}
+      image={image}
+      datePublished={datePublished}
+      dateModified={dateModified}
+      authorName={authorName}
+      cityName={cityName}
+      faqs={faqs}
+      matches={matches}
+    />
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-primary/30 selection:text-white">
+    <slot />
+  </body>
+</html>

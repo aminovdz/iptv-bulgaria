@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import ReferralBanner from '../../components/ReferralBanner.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import FAQSection, { DEFAULT_FAQS_EN } from '../../components/FAQSection.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Footer from '../../components/Footer.astro';
+import ExitPopup from '../../components/ExitPopup.astro';
+import GroupsPopup from '../../components/GroupsPopup.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import SocialPopup from '../../components/SocialPopup.astro';
+import { SITE_CONFIG } from '../../config/site';
+---
+
+<Layout
+  lang="en"
+  type="home"
+  title={`${SITE_CONFIG.brandName} — Best IPTV BG & 4K Streaming (From 5 EUR)`}
+  description="Premium IPTV BG subscription for Bulgaria and worldwide. Ultra HD / 4K stability, 99.9% uptime, Anti-Freeze™ technology, and instant activation from 5 EUR/month or 35 EUR/year."
+  faqs={DEFAULT_FAQS_EN}
+>
+  <StickyHeader lang="en" />
+  <main>
+    <Hero lang="en" />
+    <LiveScores lang="en" />
+    <FeatureGrid lang="en" />
+    <ReferralBanner lang="en" />
+    <PricingCard lang="en" />
+    <ProcessSteps lang="en" />
+    <SupportedDevices lang="en" />
+    <UserReviewsSection lang="en" />
+    <CitiesList lang="en" />
+    <FAQSection lang="en" faqs={DEFAULT_FAQS_EN} />
+    <ContactForm lang="en" />
+  </main>
+  <Footer lang="en" />
+  <ExitPopup lang="en" />
+  <GroupsPopup lang="en" />
+  <FloatingWhatsApp lang="en" />
+  <SocialPopup lang="en" />
+</Layout>

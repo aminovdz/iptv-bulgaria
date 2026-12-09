@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { SITE_CONFIG, TARGET_CITIES, type CityInfo } from '../../config/site';
+
+export function getStaticPaths() {
+  return TARGET_CITIES.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityInfo;
+}
+
+const { city } = Astro.props;
+
+const cityFaqs = [
+  {
+    question: `Работи ли IPTV Bulgaria с интернет доставчиците в ${city.nameBg}?`,
+    answer: `Да! ${city.ispNoteBg} Нашата услуга е съвместима с всички оптични, кабелни и 5G мобилни мрежи в ${city.nameBg} и ${city.regionBg}.`,
+  },
+  {
+    question: `Колко бързо се активира IPTV абонамент за ${city.nameBg}?`,
+    answer: `Активирането е 100% дигитално и мигновена доставка. След поръчка по WhatsApp получавате данните си за достъп до 2 минути, без да чакате техник в ${city.nameBg}.`,
+  },
+  {
+    question: `Мога ли да гледам 4K спорт на живо в ${city.nameBg} без насичане?`,
+    answer: `Да. Вградената Anti-Freeze™ технология и 99.9% сървърен ъптайм гарантират гладък 4K и 60fps стрийминг по време на най-гледаните футболни дербита.`,
+  },
+  {
+    question: `Има ли 24-часова гаранция за потребителите в ${city.nameBg}?`,
+    answer: `Всеки план (от 5 EUR до 35 EUR) включва пълна 24-часова гаранция за връщане на сумата.`,
+  },
+];
+---
+
+<Layout
+  lang="bg"
+  type="city"
+  cityName={city.nameBg}
+  title={`IPTV ${city.nameBg} — Най-добрата 4K Телевизия Без Насичане | ${SITE_CONFIG.brandName}`}
+  description={`Поръчайте ${SITE_CONFIG.brandName} в ${city.nameBg} (${city.regionBg}). ${city.localPitchBg} Планове от 5 EUR до 35 EUR/год.`}
+  faqs={cityFaqs}
+>
+  <StickyHeader lang="bg" />
+  <main>
+    <Hero
+      lang="bg"
+      headline={`IPTV ${city.nameBg} — 4K Стрийминг Без Насичане за ${city.regionBg}`}
+      subheadline={`${city.localPitchBg} ${city.ispNoteBg}`}
+      badgeText={`Локална оптимизация за ${city.nameBg} • 99.9% Ъптайм`}
+      cityName={city.nameBg}
+    />
+    <LiveScores lang="bg" />
+    <FeatureGrid lang="bg" />
+    <PricingCard lang="bg" cityName={city.nameBg} />
+    <ProcessSteps lang="bg" />
+    <SupportedDevices lang="bg" />
+    <UserReviewsSection lang="bg" />
+    <CitiesList lang="bg" />
+    <FAQSection lang="bg" faqs={cityFaqs} title={`Често задавани въпроси за IPTV в ${city.nameBg}`} />
+    <ContactForm lang="bg" />
+  </main>
+  <Footer lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+</Layout>

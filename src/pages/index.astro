@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import LiveScores from '../components/LiveScores.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import CitiesList from '../components/CitiesList.astro';
+import FAQSection, { DEFAULT_FAQS } from '../components/FAQSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  lang="bg"
+  type="home"
+  title={`${SITE_CONFIG.brandName} — IPTV BG & Най-добрата 4K Телевизия (От 5 EUR)`}
+  description="Премиум IPTV BG абонамент за България и чужбина. Ultra HD / 4K стабилност, 99.9% ъптайм, Anti-Freeze™ технология и мигновено активиране от 5 EUR/мес. или 35 EUR/год."
+  faqs={DEFAULT_FAQS}
+>
+  <StickyHeader lang="bg" />
+  <main>
+    <Hero lang="bg" />
+    <LiveScores lang="bg" />
+    <FeatureGrid lang="bg" />
+    <ReferralBanner lang="bg" />
+    <PricingCard lang="bg" />
+    <ProcessSteps lang="bg" />
+    <SupportedDevices lang="bg" />
+    <UserReviewsSection lang="bg" />
+    <CitiesList lang="bg" />
+    <FAQSection lang="bg" faqs={DEFAULT_FAQS} />
+    <ContactForm lang="bg" />
+  </main>
+  <Footer lang="bg" />
+  <ExitPopup lang="bg" />
+  <GroupsPopup lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+  <SocialPopup lang="bg" />
+</Layout>

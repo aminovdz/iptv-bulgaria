@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { BookOpen, Clock, ArrowRight, CheckCircle2 } from 'lucide-astro';
+import { SITE_CONFIG } from '../../config/site';
+
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.lang === 'bg')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout
+  lang="bg"
+  title={`Ръководства и Статии за IPTV BG & 4K Стрийминг | ${SITE_CONFIG.brandName}`}
+  description={`Технически ръководства за Bulsatcom IPTV алтернативи, IPTV BG настройки за Smart TV и 4K стрийминг без насичане.`}
+>
+  <StickyHeader lang="bg" />
+
+  <main class="max-w-7xl mx-auto px-4 py-14 sm:py-20">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+        <BookOpen class="w-3.5 h-3.5" />
+        Експертна база знания 2026
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+        Ръководства за IPTV BG & 4K Настройки
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base">
+        Подробни инструкции стъпка по стъпка за Smart TV, премахване на буферинг и избор на оптимален IPTV абонамент от 5 EUR.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      {guides.map((guide) => (
+        <article class="group backdrop-blur-md bg-zinc-900/75 border border-zinc-800 hover:border-primary/50 rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold">
+                {guide.data.category}
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs text-zinc-400">
+                <Clock class="w-3.5 h-3.5" />
+                {guide.data.readingTime} мин.
+              </span>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-white group-hover:text-primary transition-colors mb-3 leading-snug">
+              <a href={`/guides/${guide.id}`}>{guide.data.title}</a>
+            </h2>
+
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              {guide.data.quickSummary}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
+              <CheckCircle2 class="w-3.5 h-3.5" />
+              Проверено от експерт
+            </span>
+            <a
+              href={`/guides/${guide.id}`}
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-emerald-300 transition-colors"
+            >
+              <span>Прочети</span>
+              <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <CTASection lang="bg" />
+  </main>
+
+  <Footer lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+</Layout>

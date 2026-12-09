@@ -1,0 +1,62 @@
+---
+import { Gift, ArrowRight, Users } from 'lucide-astro';
+import { buildWhatsAppLink, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+
+const referralHref = buildWhatsAppLink(
+  isEn
+    ? 'Hello, I want to refer a friend and claim 1 free month!'
+    : 'Здравейте, искам да препоръчам приятел и да получа 1 безплатен месец!'
+);
+---
+
+<section class="py-12 px-4">
+  <div class="max-w-6xl mx-auto rounded-3xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-zinc-900/90 to-zinc-900 p-7 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 backdrop-blur-md">
+    <div class="flex items-start gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+        <Gift class="w-7 h-7" />
+      </div>
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">
+          <Users class="w-3.5 h-3.5" />
+          <span>{isEn ? 'Referral Program' : 'Реферална програма'}</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          {isEn
+            ? 'Refer a Friend & Get 1 Month FREE!'
+            : 'Препоръчайте приятел и вземете 1 месец БЕЗПЛАТНО!'}
+        </h2>
+        <p class="text-sm text-zinc-300 mt-1 max-w-2xl">
+          {isEn
+            ? 'For every friend who activates a plan via your recommendation, we add 30 free days to your subscription — unlimited referrals.'
+            : 'За всеки приятел, който активира абонамент чрез вашата препоръка, добавяме 30 дни безплатно към вашия план — без ограничение на броя покани.'}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a
+        href={`${prefix}/referral`}
+        class="px-5 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-bold transition-colors"
+      >
+        {isEn ? 'Details' : 'Условия'}
+      </a>
+      <a
+        href={referralHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-sm transition-all"
+      >
+        <span>{isEn ? 'Invite a Friend' : 'Покани Приятел'}</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</section>

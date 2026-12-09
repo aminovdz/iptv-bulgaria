@@ -1,0 +1,80 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StickyHeader from '../../../components/StickyHeader.astro';
+import Hero from '../../../components/Hero.astro';
+import LiveScores from '../../../components/LiveScores.astro';
+import FeatureGrid from '../../../components/FeatureGrid.astro';
+import PricingCard from '../../../components/PricingCard.astro';
+import ProcessSteps from '../../../components/ProcessSteps.astro';
+import SupportedDevices from '../../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../../components/UserReviewsSection.astro';
+import CitiesList from '../../../components/CitiesList.astro';
+import FAQSection from '../../../components/FAQSection.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Footer from '../../../components/Footer.astro';
+import FloatingWhatsApp from '../../../components/FloatingWhatsApp.astro';
+import { SITE_CONFIG, TARGET_CITIES, type CityInfo } from '../../../config/site';
+
+export function getStaticPaths() {
+  return TARGET_CITIES.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityInfo;
+}
+
+const { city } = Astro.props;
+
+const cityFaqs = [
+  {
+    question: `Does IPTV Bulgaria work with ISPs in ${city.nameEn}?`,
+    answer: `Yes! ${city.ispNoteEn} Our service works seamlessly on all fiber, cable, and 5G networks in ${city.nameEn} and ${city.regionEn}.`,
+  },
+  {
+    question: `How fast is activation in ${city.nameEn}?`,
+    answer: `Activation is 100% digital and instant. You receive your credentials on WhatsApp within 2 minutes of ordering — no technician visit required in ${city.nameEn}.`,
+  },
+  {
+    question: `Can I watch 4K live sports in ${city.nameEn} without buffering?`,
+    answer: `Yes. Built-in Anti-Freeze™ routing and 99.9% uptime keep 4K 60fps sports smooth during peak derby hours.`,
+  },
+  {
+    question: `Is there a 24-hour refund guarantee for ${city.nameEn} subscribers?`,
+    answer: `Every plan (5 EUR to 35 EUR) is backed by our strict 24-hour money-back guarantee.`,
+  },
+];
+---
+
+<Layout
+  lang="en"
+  type="city"
+  cityName={city.nameEn}
+  title={`IPTV ${city.nameEn} — Best 4K Streaming Without Buffering | ${SITE_CONFIG.brandName}`}
+  description={`Order ${SITE_CONFIG.brandName} in ${city.nameEn} (${city.regionEn}). ${city.localPitchEn} Plans from 5 EUR/month to 35 EUR/year.`}
+  faqs={cityFaqs}
+>
+  <StickyHeader lang="en" />
+  <main>
+    <Hero
+      lang="en"
+      headline={`IPTV ${city.nameEn} — Buffer-Free 4K Streaming in ${city.regionEn}`}
+      subheadline={`${city.localPitchEn} ${city.ispNoteEn}`}
+      badgeText={`Optimized for ${city.nameEn} • 99.9% Uptime`}
+      cityName={city.nameEn}
+    />
+    <LiveScores lang="en" />
+    <FeatureGrid lang="en" />
+    <PricingCard lang="en" cityName={city.nameEn} />
+    <ProcessSteps lang="en" />
+    <SupportedDevices lang="en" />
+    <UserReviewsSection lang="en" />
+    <CitiesList lang="en" />
+    <FAQSection lang="en" faqs={cityFaqs} title={`Frequently Asked Questions for IPTV in ${city.nameEn}`} />
+    <ContactForm lang="en" />
+  </main>
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>

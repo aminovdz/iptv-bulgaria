@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { Gift, Users, CheckCircle2, MessageCircle } from 'lucide-astro';
+import { SITE_CONFIG, buildWhatsAppLink } from '../../config/site';
+
+const waReferralHref = buildWhatsAppLink('Hello, I want to join the referral program and invite a friend for 1 free month.');
+---
+
+<Layout
+  lang="en"
+  title={`Referral Program — Get 1 Month Free | ${SITE_CONFIG.brandName}`}
+  description={`Refer a friend to ${SITE_CONFIG.brandName} and get 1 free month of 4K IPTV streaming for every activation.`}
+>
+  <StickyHeader lang="en" />
+  <main class="max-w-4xl mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-extrabold uppercase tracking-widest mb-4">
+        <Gift class="w-3.5 h-3.5" />
+        Bonus Program
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">
+        Get 1 Month FREE for Every Friend You Refer
+      </h1>
+      <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto">
+        Enjoying {SITE_CONFIG.brandName}? Share it with friends and extend your 4K subscription for free.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-black mb-4">1</div>
+        <h2 class="text-lg font-bold text-white mb-2">Recommend Us</h2>
+        <p class="text-sm text-zinc-400">Share our website or WhatsApp link with a friend in Bulgaria or abroad.</p>
+      </div>
+      <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-black mb-4">2</div>
+        <h2 class="text-lg font-bold text-white mb-2">They Activate a Plan</h2>
+        <p class="text-sm text-zinc-400">Your friend orders any plan (5 EUR to 35 EUR) and mentions your name or phone number.</p>
+      </div>
+      <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-black mb-4">3</div>
+        <h2 class="text-lg font-bold text-white mb-2">You Get +30 Days</h2>
+        <p class="text-sm text-zinc-400">We automatically add 1 free month to your active subscription with no limits.</p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-primary/30 bg-zinc-900/80 p-8 text-center">
+      <div class="inline-flex items-center gap-2 text-emerald-400 text-sm font-bold mb-3">
+        <Users class="w-4 h-4" />
+        <span>Unlimited referrals — invite 12 friends for 1 full free year!</span>
+      </div>
+      <ul class="max-w-md mx-auto text-left space-y-2 text-sm text-zinc-300 mb-7">
+        <li class="flex items-center gap-2"><CheckCircle2 class="w-4 h-4 text-primary shrink-0" /> Valid for all active IPTV Bulgaria subscribers</li>
+        <li class="flex items-center gap-2"><CheckCircle2 class="w-4 h-4 text-primary shrink-0" /> Bonus added immediately upon activation</li>
+      </ul>
+      <a
+        href={waReferralHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-zinc-950 font-extrabold text-sm hover:bg-emerald-400 transition-all"
+      >
+        <MessageCircle class="w-5 h-5" />
+        <span>Claim Referral Bonus on WhatsApp</span>
+      </a>
+    </div>
+  </main>
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>

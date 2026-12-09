@@ -1,0 +1,292 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE_CONFIG, buildWhatsAppLink } from '../../config/site';
+
+export async function getStaticPaths() {
+  const guideEntries = (await getCollection('guides')).filter((g) => g.data.lang === 'bg');
+  return guideEntries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allGuides: guideEntries },
+  }));
+}
+
+const { entry, allGuides } = Astro.props;
+const { Content } = await render(entry);
+
+const relatedGuides = allGuides.filter((g) => g.id !== entry.id).slice(0, 2);
+
+const faqs = entry.data.faqs || [
+  {
+    question: 'Кое е най-доброто приложение за IPTV Bulgaria?',
+    answer:
+      'TiviMate и IPTV Smarters Pro предлагат най-бързото превключване и пълна поддръжка на EPG програмата.',
+  },
+  {
+    question: 'Имам ли нужда от VPN за гледане на IPTV Bulgaria?',
+    answer:
+      'Не. Нашата вградена Anti-Freeze™ и CDN маршрутизация прави VPN излишен в 99% от случаите в България и чужбина.',
+  },
+];
+
+const waTrialHref = buildWhatsAppLink(
+  `Здравейте, прочетох статията "${entry.data.title}" и искам да тествам IPTV Bulgaria.`
+);
+---
+
+<Layout
+  lang="bg"
+  type="article"
+  title={`${entry.data.title} | ${SITE_CONFIG.brandName}`}
+  description={entry.data.description}
+  datePublished={entry.data.pubDate.toISOString()}
+  dateModified={(entry.data.modDate || entry.data.pubDate).toISOString()}
+  authorName={entry.data.author}
+  faqs={faqs}
+>
+  <StickyHeader lang="bg" />
+
+  <div class="bg-gradient-to-br from-zinc-950 via-zinc-900 to-primary/5 border-b border-zinc-800 pt-14 pb-10 px-4">
+    <div class="max-w-4xl mx-auto">
+      <nav class="text-xs text-zinc-500 mb-5 flex items-center gap-2">
+        <a href="/" class="hover:text-primary transition-colors">Начало</a>
+        <span class="text-zinc-700">/</span>
+        <a href="/guides" class="hover:text-primary transition-colors">Ръководства</a>
+        <span class="text-zinc-700">/</span>
+        <span class="text-zinc-300 truncate max-w-[220px]">{entry.data.title}</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-1.5 bg-primary/15 text-primary border border-primary/25 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-5">
+        <span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+        {entry.data.category}
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
+        {entry.data.title}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm text-zinc-400">
+        <span>{entry.data.pubDate.toLocaleDateString('bg-BG', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        <span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+        <span>⏱️ {entry.data.readingTime} мин. четене</span>
+        <span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+        <span class="text-emerald-400 font-medium">✓ Проверено от експерт</span>
+        <span class="w-1 h-1 bg-zinc-600 rounded-full"></span>
+        <span>Актуализирано: Декември 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="flex gap-10 items-start">
+      <article class="flex-1 min-w-0 max-w-4xl">
+        <div class="backdrop-blur-sm bg-primary/5 border border-primary/30 border-l-4 rounded-r-2xl p-6 mb-10 shadow-[0_0_30px_rgba(16,185,129,0.06)]">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">⚡</span>
+            <span class="font-bold text-white text-lg">Кратко резюме — Ключови изводи</span>
+          </div>
+          <p class="text-zinc-300 text-sm leading-relaxed mb-4">
+            {entry.data.quickSummary}
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-zinc-300">
+              <span class="text-emerald-400 mt-0.5">✅</span> Максимално качество на картината чрез оптимизирана Tier-1 сървърна инфраструктура.
+            </li>
+            <li class="flex items-start gap-2 text-sm text-zinc-300">
+              <span class="text-emerald-400 mt-0.5">✅</span> Настройка за по-малко от 2 минути на Smart TV, Firestick или Android Box.
+            </li>
+            <li class="flex items-start gap-2 text-sm text-zinc-300">
+              <span class="text-emerald-400 mt-0.5">✅</span> 24/7 поддръжка на български език с мигновено активиране по WhatsApp (планове от 5 EUR).
+            </li>
+          </ul>
+        </div>
+
+        {entry.data.toc && entry.data.toc.length > 0 && (
+          <details class="lg:hidden bg-zinc-900/60 border border-zinc-800 rounded-xl p-4 mb-10 group">
+            <summary class="font-bold text-white cursor-pointer flex items-center justify-between">
+              📋 Съдържание на статията
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <ul class="mt-4 space-y-2 text-sm text-zinc-400">
+              {entry.data.toc.map((item) => (
+                <li>
+                  <a href={item.anchor} class="hover:text-primary transition-colors flex items-center gap-2">
+                    <span class="text-xs text-primary font-bold">#</span> {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div
+          class="
+            prose prose-invert prose-emerald max-w-none
+            prose-headings:font-extrabold prose-headings:tracking-tight
+            prose-h2:text-2xl prose-h2:border-b prose-h2:border-zinc-800 prose-h2:pb-3 prose-h2:mt-12
+            prose-h3:text-xl prose-h3:mt-8 prose-h3:text-primary/90
+            prose-h4:text-base prose-h4:font-bold prose-h4:text-zinc-200
+            prose-p:text-zinc-300 prose-p:leading-[1.85]
+            prose-li:text-zinc-300 prose-li:leading-relaxed
+            prose-a:text-primary prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-primary/80
+            prose-strong:text-white prose-strong:font-bold
+            prose-code:bg-zinc-800 prose-code:text-primary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+            prose-blockquote:border-primary prose-blockquote:bg-zinc-900/60 prose-blockquote:rounded-r-xl prose-blockquote:py-1
+            prose-table:text-sm
+            prose-th:bg-zinc-800/80 prose-th:text-primary prose-th:p-3
+            prose-td:p-3
+            prose-tr:even:bg-zinc-900/40
+          "
+        >
+          <Content />
+        </div>
+
+        <div class="my-14 relative rounded-3xl overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-zinc-900 to-zinc-900 pointer-events-none"></div>
+          <div class="relative border border-primary/30 rounded-3xl p-8 text-center">
+            <div class="inline-block bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-widest">
+              🔥 Специална оферта
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-2">Готови ли сте за 4K стрийминг без буферинг?</h3>
+            <p class="text-zinc-400 max-w-lg mx-auto mb-6 text-sm leading-relaxed">
+              Изпробвайте {SITE_CONFIG.brandName} от 5 EUR/мес. или 35 EUR/год. с мигновено активиране до 2 минути и 24-часова гаранция.
+            </p>
+            <a
+              href={waTrialHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-zinc-950 font-extrabold rounded-full shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] hover:scale-105 transition-all duration-300"
+            >
+              Активирай по WhatsApp — 24ч. Гаранция
+            </a>
+          </div>
+        </div>
+
+        <section class="mt-14" id="faq">
+          <h2 class="text-2xl font-extrabold text-white mb-6 pb-3 border-b border-zinc-800">
+            ❓ Често задавани въпроси
+          </h2>
+          <div class="border border-zinc-800 rounded-2xl divide-y divide-zinc-800 overflow-hidden">
+            {faqs.map((faq) => (
+              <details class="group bg-zinc-900/40 hover:bg-zinc-900/70 transition-colors">
+                <summary class="cursor-pointer px-6 py-4 font-semibold text-white flex items-center justify-between gap-4 list-none">
+                  <h3 class="text-base font-bold text-left">{faq.question}</h3>
+                  <span class="text-zinc-500 shrink-0 group-open:rotate-45 transition-transform duration-300">+</span>
+                </summary>
+                <div class="px-6 pb-5 pt-1 text-zinc-300 text-sm leading-relaxed">{faq.answer}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {relatedGuides.length > 0 && (
+          <section class="mt-12">
+            <h2 class="text-xl font-extrabold text-white mb-4">Полезни свързани ръководства</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {relatedGuides.map((rel) => (
+                <a
+                  href={`/guides/${rel.id}`}
+                  class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-primary/50 transition-colors block"
+                >
+                  <span class="text-xs font-bold text-primary">{rel.data.category}</span>
+                  <p class="text-base font-bold text-white mt-1">{rel.data.title}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div class="mt-14 p-6 bg-zinc-900/60 border border-zinc-800 rounded-2xl flex items-start gap-5">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center text-primary font-extrabold text-xl border border-primary/30 shrink-0">
+            IB
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-3 flex-wrap mb-1">
+              <span class="font-bold text-white text-base">{entry.data.author}</span>
+              <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full text-xs font-bold">
+                ✓ Проверени факти
+              </span>
+              <span class="bg-blue-500/15 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded-full text-xs font-bold">
+                Експертна редакция
+              </span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Старши анализатори по стрийминг инфраструктура, 4K видео кодеци и телекомуникационни мрежи в България. Всички инструкции са тествани на реални Smart TV и Android TV устройства.
+            </p>
+            <p class="text-xs text-zinc-500 mt-2">Последна проверка: Декември 2026</p>
+          </div>
+        </div>
+      </article>
+
+      {entry.data.toc && entry.data.toc.length > 0 && (
+        <aside class="hidden lg:block w-72 shrink-0">
+          <div class="sticky top-24 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 backdrop-blur-sm">
+            <div class="font-bold text-white text-sm mb-4 flex items-center gap-2">
+              <span class="text-primary">📋</span> Съдържание
+            </div>
+            <nav>
+              <ul class="space-y-1 text-sm text-zinc-400" id="toc-sidebar">
+                {entry.data.toc.map((item) => (
+                  <li>
+                    <a
+                      href={item.anchor}
+                      class="toc-link flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-zinc-800/60 hover:text-primary transition-all duration-200"
+                      data-target={item.anchor.replace('#', '')}
+                    >
+                      <span class="text-xs text-zinc-600 font-mono w-4">#</span>
+                      <span>{item.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="mt-5 pt-4 border-t border-zinc-800">
+              <div class="text-xs text-zinc-500 mb-2">Прогрес на четене</div>
+              <div class="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="read-progress" class="h-full bg-primary rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+
+  <Footer lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+
+  <script>
+    const headings = document.querySelectorAll('article h2[id], article h3[id]');
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const progressBar = document.getElementById('read-progress');
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = progress + '%';
+      },
+      { passive: true }
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((link) => link.classList.remove('text-primary', 'bg-zinc-800/60', 'font-semibold'));
+            const active = document.querySelector(`.toc-link[data-target="${entry.target.id}"]`);
+            if (active) active.classList.add('text-primary', 'bg-zinc-800/60', 'font-semibold');
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+
+    headings.forEach((h) => observer.observe(h));
+  </script>
+</Layout>

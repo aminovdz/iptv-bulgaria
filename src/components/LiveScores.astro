@@ -1,0 +1,199 @@
+---
+import { FALLBACK_MATCHES, type MatchItem } from '../pages/api/live-scores.json';
+import { SITE_CONFIG, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+  initialMatches?: MatchItem[];
+}
+
+const { lang = 'bg', initialMatches = FALLBACK_MATCHES } = Astro.props;
+const isEn = lang === 'en';
+const livescoreHref = isEn ? '/en/livescore' : '/livescore';
+const doubledMatches = [...initialMatches, ...initialMatches];
+---
+
+<section aria-label={isEn ? 'Live Scores' : 'Мачове на живо'} class="py-8 px-4 border-y border-zinc-900 bg-zinc-950/80 overflow-hidden">
+  <div class="max-w-7xl mx-auto mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+        <span>
+          {isEn
+            ? '🔴 Live & Upcoming Matches — Watch in 4K'
+            : '🔴 Мачове на живо и предстоящи срещи — Гледайте в 4K'}
+        </span>
+      </h2>
+      <p class="text-xs sm:text-sm text-zinc-400">
+        {isEn
+          ? 'Click any match to open the full Match Center'
+          : 'Кликнете върху всеки мач, за да отворите пълния Match Center'}
+      </p>
+    </div>
+    <a
+      href={livescoreHref}
+      class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-emerald-300 transition-colors self-start sm:self-auto"
+    >
+      <span>{isEn ? 'Open Match Center →' : 'Отвори Match Center →'}</span>
+    </a>
+  </div>
+
+  <!-- Infinite Loop Carousel Container -->
+  <div class="relative w-full overflow-hidden">
+    <div id="live-scores-track" class="animate-scroll-x gap-4">
+      {doubledMatches.map((match) => {
+        const waWatchUrl = `${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(
+          isEn
+            ? `Hello, I want to watch ${match.homeTeam.name} vs ${match.awayTeam.name} live in 4K`
+            : `Здравейте, искам да гледам ${match.homeTeam.name} срещу ${match.awayTeam.name} на живо в 4K`
+        )}`;
+        return (
+          <div class="group relative w-72 sm:w-80 shrink-0 backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 shadow-lg hover:border-primary/50 transition-all">
+            <!-- Card-wide Link to Match Center -->
+            <a
+              href={livescoreHref}
+              class="absolute inset-0 z-10 rounded-2xl"
+              aria-label={`${match.homeTeam.name} vs ${match.awayTeam.name}`}
+            ></a>
+
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold text-zinc-400 truncate max-w-[165px]">
+                {match.league}
+              </span>
+              <span
+                class={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                  match.isLive
+                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                    : 'bg-zinc-800 text-zinc-300'
+                }`}
+              >
+                {match.isLive && (
+                  <span class="animate-pulse bg-emerald-500 rounded-full w-2 h-2"></span>
+                )}
+                <span>{match.status}</span>
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img
+                    src={match.homeTeam.logo}
+                    alt={`${match.homeTeam.name} logo`}
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                    class="w-5 h-5 object-contain shrink-0 rounded-sm bg-zinc-800/50"
+                  />
+                  <span class="text-sm font-bold text-white truncate">{match.homeTeam.name}</span>
+                </div>
+                <span class="text-sm font-black text-white tabular-nums">{match.homeTeam.score}</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img
+                    src={match.awayTeam.logo}
+                    alt={`${match.awayTeam.name} logo`}
+                    width="22"
+                    height="22"
+                    loading="lazy"
+                    class="w-5 h-5 object-contain shrink-0 rounded-sm bg-zinc-800/50"
+                  />
+                  <span class="text-sm font-bold text-white truncate">{match.awayTeam.name}</span>
+                </div>
+                <span class="text-sm font-black text-white tabular-nums">{match.awayTeam.score}</span>
+              </div>
+            </div>
+
+            <!-- Hover-only WhatsApp Tooltip -->
+            <div class="pointer-events-none opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 absolute bottom-3 right-3 z-20">
+              <a
+                href={waWatchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-zinc-950 text-[11px] font-extrabold shadow-lg hover:bg-emerald-400 transition-colors"
+              >
+                {isEn ? 'Watch Live in 4K ▶' : 'Гледай в 4K ▶'}
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ whatsappBase: SITE_CONFIG.contact.whatsappUrl, livescoreHref, isEn }}>
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderCarouselCard(m) {
+    const home = escapeHtml(m.homeTeam?.name || 'Home');
+    const away = escapeHtml(m.awayTeam?.name || 'Away');
+    const homeLogo = escapeHtml(m.homeTeam?.logo || '/favicon.svg');
+    const awayLogo = escapeHtml(m.awayTeam?.logo || '/favicon.svg');
+    const homeScore = escapeHtml(m.homeTeam?.score ?? '-');
+    const awayScore = escapeHtml(m.awayTeam?.score ?? '-');
+    const league = escapeHtml(m.league || 'Football');
+    const status = escapeHtml(m.status || 'LIVE');
+    const waText = isEn
+      ? `Hello, I want to watch ${m.homeTeam?.name} vs ${m.awayTeam?.name} live in 4K`
+      : `Здравейте, искам да гледам ${m.homeTeam?.name} срещу ${m.awayTeam?.name} на живо в 4K`;
+    const waUrl = `${whatsappBase}?text=${encodeURIComponent(waText)}`;
+    const btnLabel = isEn ? 'Watch Live in 4K ▶' : 'Гледай в 4K ▶';
+    const liveBadge = m.isLive
+      ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><span class="animate-pulse bg-emerald-500 rounded-full w-2 h-2"></span><span>${status}</span></span>`
+      : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-300"><span>${status}</span></span>`;
+
+    return `
+      <div class="group relative w-72 sm:w-80 shrink-0 backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 shadow-lg hover:border-primary/50 transition-all">
+        <a href="${livescoreHref}" class="absolute inset-0 z-10 rounded-2xl" aria-label="${home} vs ${away}"></a>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-[11px] font-semibold text-zinc-400 truncate max-w-[165px]">${league}</span>
+          ${liveBadge}
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${homeLogo}" alt="${home} logo" width="22" height="22" loading="lazy" class="w-5 h-5 object-contain shrink-0 rounded-sm bg-zinc-800/50" />
+              <span class="text-sm font-bold text-white truncate">${home}</span>
+            </div>
+            <span class="text-sm font-black text-white tabular-nums">${homeScore}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${awayLogo}" alt="${away} logo" width="22" height="22" loading="lazy" class="w-5 h-5 object-contain shrink-0 rounded-sm bg-zinc-800/50" />
+              <span class="text-sm font-bold text-white truncate">${away}</span>
+            </div>
+            <span class="text-sm font-black text-white tabular-nums">${awayScore}</span>
+          </div>
+        </div>
+        <div class="pointer-events-none opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 absolute bottom-3 right-3 z-20">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-zinc-950 text-[11px] font-extrabold shadow-lg hover:bg-emerald-400 transition-colors">${btnLabel}</a>
+        </div>
+      </div>
+    `;
+  }
+
+  async function refreshLiveScores() {
+    const track = document.getElementById('live-scores-track');
+    if (!track) return;
+    try {
+      const res = await fetch('/api/live-scores.json');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data?.matches) || data.matches.length === 0) return;
+      const doubled = [...data.matches, ...data.matches];
+      track.innerHTML = doubled.map(renderCarouselCard).join('');
+    } catch {}
+  }
+
+  refreshLiveScores();
+  setInterval(refreshLiveScores, 60000);
+</script>

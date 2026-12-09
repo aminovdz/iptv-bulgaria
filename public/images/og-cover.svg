@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090B"/>
+  <circle cx="950" cy="140" r="260" fill="#10B981" fill-opacity="0.14"/>
+  <circle cx="220" cy="520" r="220" fill="#DC2626" fill-opacity="0.10"/>
+  <rect x="64" y="64" width="1072" height="502" rx="32" fill="#111116" stroke="#27272A" stroke-width="2"/>
+  <rect x="110" y="120" width="210" height="42" rx="21" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="140" y="147" fill="#10B981" font-family="system-ui, sans-serif" font-size="18" font-weight="700">4K ULTRA HD • 99.9% UPTIME</text>
+  <text x="110" y="255" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="68" font-weight="900">IPTV BULGARIA</text>
+  <text x="110" y="325" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="30" font-weight="500">Българска телевизия, спорт на живо и кино премиери в 4K</text>
+  <text x="110" y="375" fill="#10B981" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Anti-Freeze™ технология • Мигновено активиране • 24/7 поддръжка</text>
+  <rect x="110" y="435" width="320" height="66" rx="33" fill="#10B981"/>
+  <text x="148" y="476" fill="#09090B" font-family="system-ui, sans-serif" font-size="24" font-weight="800">★ 4.9/5 (1,485 отзива)</text>
+</svg>

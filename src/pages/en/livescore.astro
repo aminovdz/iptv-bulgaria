@@ -1,0 +1,207 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import CTASection from '../../components/CTASection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { FALLBACK_MATCHES } from '../api/live-scores.json';
+import { SITE_CONFIG } from '../../config/site';
+import { Radio, Tv } from 'lucide-astro';
+
+const initialMatches = FALLBACK_MATCHES;
+---
+
+<Layout
+  lang="en"
+  type="livescore"
+  title={`Match Center — Live Sports Scores in 4K | ${SITE_CONFIG.brandName}`}
+  description={`Follow live fixtures and scores from the Bulgarian First League and UEFA Champions League and watch in 4K Ultra HD with ${SITE_CONFIG.brandName}.`}
+  matches={initialMatches}
+>
+  <StickyHeader lang="en" />
+
+  <main class="max-w-7xl mx-auto px-4 py-12 sm:py-16">
+    <nav class="text-xs text-zinc-500 mb-6 flex items-center gap-2">
+      <a href="/en" class="hover:text-primary transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-zinc-200 font-semibold">Match Center</span>
+    </nav>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-3">
+          <span class="animate-pulse bg-emerald-500 rounded-full w-2 h-2"></span>
+          <Radio class="w-3.5 h-3.5" />
+          <span>Auto-refreshes every 60 seconds</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          Match Center — Live Sports in 4K
+        </h1>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Live & upcoming fixtures from the Bulgarian First League and UEFA Champions League. Activate in seconds and stream buffer-free with Anti-Freeze™.
+        </p>
+      </div>
+      <div class="text-xs text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-4 py-2 rounded-full self-start">
+        Feed: <span id="match-center-source" class="text-primary font-bold">Cached edge feed</span>
+      </div>
+    </div>
+
+    <div id="match-center-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {initialMatches.map((match) => {
+        const waWatch = `${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(
+          `Hello, I want to watch ${match.homeTeam.name} vs ${match.awayTeam.name} live in 4K`
+        )}`;
+        return (
+          <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 rounded-2xl p-6 flex flex-col justify-between shadow-lg transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold truncate max-w-[180px]">
+                  {match.league}
+                </span>
+                <span
+                  class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${
+                    match.isLive
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                      : 'bg-zinc-800 text-zinc-300'
+                  }`}
+                >
+                  {match.isLive && <span class="animate-pulse bg-emerald-500 rounded-full w-2 h-2"></span>}
+                  <span>{match.status}</span>
+                </span>
+              </div>
+
+              <div class="space-y-4 mb-6">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img
+                      src={match.homeTeam.logo}
+                      alt={`${match.homeTeam.name} logo`}
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      class="w-8 h-8 object-contain rounded-md bg-zinc-800/60 p-0.5 shrink-0"
+                    />
+                    <span class="text-base font-bold text-white truncate">{match.homeTeam.name}</span>
+                  </div>
+                  <span class="text-xl font-black text-white tabular-nums">{match.homeTeam.score}</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img
+                      src={match.awayTeam.logo}
+                      alt={`${match.awayTeam.name} logo`}
+                      width="32"
+                      height="32"
+                      loading="lazy"
+                      class="w-8 h-8 object-contain rounded-md bg-zinc-800/60 p-0.5 shrink-0"
+                    />
+                    <span class="text-base font-bold text-white truncate">{match.awayTeam.name}</span>
+                  </div>
+                  <span class="text-xl font-black text-white tabular-nums">{match.awayTeam.score}</span>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href={waWatch}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-zinc-950 font-extrabold text-sm hover:bg-emerald-400 transition-colors"
+            >
+              <Tv class="w-4 h-4" />
+              <span>Watch in 4K</span>
+            </a>
+          </div>
+        );
+      })}
+    </div>
+
+    <CTASection
+      lang="en"
+      title="Never Miss a Goal in the Bulgarian League or Champions League"
+      subtitle="Activate IPTV Bulgaria with Anti-Freeze™ technology from 5 EUR/month and watch every derby in 4K 60fps."
+    />
+  </main>
+
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>
+
+<script define:vars={{ whatsappBase: SITE_CONFIG.contact.whatsappUrl }}>
+  function esc(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderMatchCard(m) {
+    const home = esc(m.homeTeam?.name || 'Home');
+    const away = esc(m.awayTeam?.name || 'Away');
+    const homeLogo = esc(m.homeTeam?.logo || '/favicon.svg');
+    const awayLogo = esc(m.awayTeam?.logo || '/favicon.svg');
+    const homeScore = esc(m.homeTeam?.score ?? '-');
+    const awayScore = esc(m.awayTeam?.score ?? '-');
+    const league = esc(m.league || 'Football');
+    const status = esc(m.status || 'LIVE');
+    const waUrl = `${whatsappBase}?text=${encodeURIComponent(
+      `Hello, I want to watch ${m.homeTeam?.name} vs ${m.awayTeam?.name} live in 4K`
+    )}`;
+    const badge = m.isLive
+      ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><span class="animate-pulse bg-emerald-500 rounded-full w-2 h-2"></span><span>${status}</span></span>`
+      : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-zinc-800 text-zinc-300"><span>${status}</span></span>`;
+
+    return `
+      <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 rounded-2xl p-6 flex flex-col justify-between shadow-lg transition-all">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold truncate max-w-[180px]">${league}</span>
+            ${badge}
+          </div>
+          <div class="space-y-4 mb-6">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${homeLogo}" alt="${home} logo" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain rounded-md bg-zinc-800/60 p-0.5 shrink-0" />
+                <span class="text-base font-bold text-white truncate">${home}</span>
+              </div>
+              <span class="text-xl font-black text-white tabular-nums">${homeScore}</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${awayLogo}" alt="${away} logo" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain rounded-md bg-zinc-800/60 p-0.5 shrink-0" />
+                <span class="text-base font-bold text-white truncate">${away}</span>
+              </div>
+              <span class="text-xl font-black text-white tabular-nums">${awayScore}</span>
+            </div>
+          </div>
+        </div>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-zinc-950 font-extrabold text-sm hover:bg-emerald-400 transition-colors">
+          <span>▶ Watch in 4K</span>
+        </a>
+      </div>
+    `;
+  }
+
+  async function pollMatchCenter() {
+    const grid = document.getElementById('match-center-grid');
+    const srcEl = document.getElementById('match-center-source');
+    if (!grid) return;
+    try {
+      const res = await fetch('/api/live-scores.json');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.matches) && data.matches.length > 0) {
+        grid.innerHTML = data.matches.map(renderMatchCard).join('');
+      }
+      if (srcEl) {
+        srcEl.textContent = data?.source === 'live' ? 'Live API Feed' : 'Cached edge feed';
+      }
+    } catch {}
+  }
+
+  pollMatchCenter();
+  setInterval(pollMatchCenter, 60000);
+</script>

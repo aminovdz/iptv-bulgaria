@@ -1,0 +1,21 @@
+{
+  "name": "iptv-bulgaria",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "IPTV Bulgaria - Premium 4K Streaming Service",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.1",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

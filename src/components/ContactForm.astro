@@ -1,0 +1,184 @@
+---
+import { Mail, MessageCircle, Send, MapPin } from 'lucide-astro';
+import { SITE_CONFIG, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<section id="contact" class="py-16 sm:py-24 px-4 border-t border-zinc-900">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+        {isEn ? '24/7 Direct Support' : '24/7 Връзка с нас'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+        {isEn ? 'Contact the IPTV Bulgaria Team' : 'Свържете се с екипа на IPTV Bulgaria'}
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
+        {isEn
+          ? 'Need help setting up your Smart TV, Firestick, or choosing a plan? We respond within seconds on WhatsApp and within 1 hour by email.'
+          : 'Нуждаете се от бърза помощ за настройка, тест или информация за групови абонаменти? Отговаряме за секунди по WhatsApp и до 1 час по имейл.'}
+      </p>
+
+      <div class="space-y-4">
+        <a
+          href={SITE_CONFIG.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 transition-colors"
+        >
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <MessageCircle class="w-5 h-5" />
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400">{isEn ? 'WhatsApp Support (24/7)' : 'WhatsApp Поддръжка (24/7)'}</p>
+            <p class="text-sm font-bold text-white">{SITE_CONFIG.contact.whatsappDisplay}</p>
+          </div>
+        </a>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a
+            href={`mailto:${SITE_CONFIG.contact.emailPrimary}`}
+            class="flex items-center gap-3 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 transition-colors"
+          >
+            <Mail class="w-5 h-5 text-primary shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[11px] text-zinc-400">{isEn ? 'General Inquiries' : 'Общи запитвания'}</p>
+              <p class="text-xs font-bold text-white truncate">{SITE_CONFIG.contact.emailPrimary}</p>
+            </div>
+          </a>
+
+          <a
+            href={`mailto:${SITE_CONFIG.contact.emailSecondary}`}
+            class="flex items-center gap-3 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 transition-colors"
+          >
+            <Mail class="w-5 h-5 text-primary shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[11px] text-zinc-400">{isEn ? 'Technical Support' : 'Техническа поддръжка'}</p>
+              <p class="text-xs font-bold text-white truncate">{SITE_CONFIG.contact.emailSecondary}</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a
+            href={SITE_CONFIG.contact.whatsappChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-primary/50 transition-colors"
+          >
+            <MessageCircle class="w-5 h-5 text-emerald-400 shrink-0" />
+            <div>
+              <p class="text-[11px] text-zinc-400">{isEn ? 'Official Channel' : 'Официален канал'}</p>
+              <p class="text-xs font-bold text-white">{isEn ? 'WhatsApp Channel' : 'WhatsApp Канал'}</p>
+            </div>
+          </a>
+
+          <a
+            href={SITE_CONFIG.contact.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-sky-500/50 transition-colors"
+          >
+            <Send class="w-5 h-5 text-sky-400 shrink-0" />
+            <div>
+              <p class="text-[11px] text-zinc-400">{isEn ? 'Sports News & Deals' : 'Спортни новини и промо'}</p>
+              <p class="text-xs font-bold text-white">{isEn ? 'Telegram Channel' : 'Telegram Канал'}</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3 p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800/70">
+          <MapPin class="w-5 h-5 text-primary shrink-0" />
+          <p class="text-xs text-zinc-300">{isEn ? SITE_CONFIG.contact.addressEn : SITE_CONFIG.contact.address}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="backdrop-blur-md bg-zinc-900/80 border border-zinc-800 rounded-3xl p-7 sm:p-8 shadow-xl">
+      <h3 class="text-xl font-extrabold text-white mb-2">
+        {isEn ? 'Send a Direct Message' : 'Изпратете директно запитване'}
+      </h3>
+      <p class="text-xs text-zinc-400 mb-6">
+        {isEn
+          ? 'Fill in the form below to connect instantly with a live agent on WhatsApp.'
+          : 'Попълнете формата по-долу и ще се свържете мигновено с наш оператор в WhatsApp.'}
+      </p>
+
+      <form id="iptv-contact-form" class="space-y-4">
+        <div>
+          <label for="contact-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">
+            {isEn ? 'Your Name' : 'Вашето име'}
+          </label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            required
+            placeholder={isEn ? 'e.g. Ivan Petrov' : 'напр. Иван Петров'}
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-primary"
+          />
+        </div>
+
+        <div>
+          <label for="contact-device" class="block text-xs font-semibold text-zinc-300 mb-1.5">
+            {isEn ? 'Device' : 'Устройство'}
+          </label>
+          <select
+            id="contact-device"
+            name="device"
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-primary"
+          >
+            <option value="Smart TV (Samsung / LG)">Smart TV (Samsung / LG)</option>
+            <option value="Android TV / Google TV">Android TV / Google TV</option>
+            <option value="Amazon Fire TV Stick">Amazon Fire TV Stick</option>
+            <option value="Apple TV / iOS">Apple TV / iOS</option>
+            <option value="MAG / Enigma2">MAG / Enigma2</option>
+            <option value="PC / Mac">PC / Mac</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="contact-message" class="block text-xs font-semibold text-zinc-300 mb-1.5">
+            {isEn ? 'Message' : 'Съобщение'}
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="3"
+            required
+            placeholder={isEn ? 'Hello, I am interested in the 12-Month Plan (35 EUR)...' : 'Здравейте, интересувам се от 12-месечен план (35 EUR)...'}
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-primary"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-primary text-zinc-950 font-extrabold text-sm hover:bg-emerald-400 transition-colors cursor-pointer"
+        >
+          <MessageCircle class="w-4 h-4" />
+          <span>{isEn ? 'Send via WhatsApp' : 'Изпрати в WhatsApp'}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ waUrl: SITE_CONFIG.contact.whatsappUrl, isEn }}>
+  const form = document.getElementById('iptv-contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contact-name')?.value || '';
+    const device = document.getElementById('contact-device')?.value || '';
+    const msg = document.getElementById('contact-message')?.value || '';
+    const text = isEn
+      ? `Hello! Name: ${name} | Device: ${device} | Inquiry: ${msg}`
+      : `Здравейте! Име: ${name} | Устройство: ${device} | Запитване: ${msg}`;
+    window.open(`${waUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  });
+</script>

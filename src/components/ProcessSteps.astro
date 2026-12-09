@@ -1,0 +1,76 @@
+---
+import { ShoppingBag, KeyRound, Tv } from 'lucide-astro';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+
+const steps = [
+  {
+    step: isEn ? 'STEP 01' : 'СТЪПКА 01',
+    icon: ShoppingBag,
+    title: isEn ? 'Choose Your Plan' : 'Изберете Вашия План',
+    description: isEn
+      ? 'Pick our 12-Month Best Value plan (35 EUR) or any flexible tier from 5 EUR and message us on WhatsApp in one click.'
+      : 'Изберете 12-месечния най-изгоден пакет (35 EUR) или план от 5 EUR и ни пишете директно в WhatsApp с един клик.',
+  },
+  {
+    step: isEn ? 'STEP 02' : 'СТЪПКА 02',
+    icon: KeyRound,
+    title: isEn ? 'Receive M3U / Xtream Details' : 'Получете M3U / Xtream Данни',
+    description: isEn
+      ? 'Within 2 minutes of confirmation you receive your personal credentials and quick setup guide.'
+      : 'До 2 минути след потвърждение получавате своите лични данни за достъп и кратки инструкции на български.',
+  },
+  {
+    step: isEn ? 'STEP 03' : 'СТЪПКА 03',
+    icon: Tv,
+    title: isEn ? 'Stream in 4K Buffer-Free' : 'Гледайте в 4K Без Буферинг',
+    description: isEn
+      ? 'Enter your credentials into TiviMate, IBO Player, or IPTV Smarters and enjoy 99.9% uptime and live sports.'
+      : 'Въведете данните в TiviMate, IBO Player или IPTV Smarters и се насладете на 99.9% ъптайм и спорт на живо.',
+  },
+];
+---
+
+<section class="py-16 sm:py-20 px-4 border-y border-zinc-900 bg-zinc-950/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-3">
+        {isEn ? 'Quick Start' : 'Бърз старт'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+        {isEn ? 'How It Works in 3 Simple Steps' : 'Как работи в 3 лесни стъпки?'}
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base">
+        {isEn
+          ? 'No cables, no home technician visits, and no long-term contracts.'
+          : 'Без инсталация на кабели, без техници у дома и без дългосрочни обвързващи договори.'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {steps.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div class="relative backdrop-blur-md bg-zinc-900/75 border border-zinc-800 rounded-2xl p-7 hover:border-primary/40 transition-colors">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-extrabold tracking-wider">
+                {item.step}
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-zinc-800/80 border border-zinc-700 flex items-center justify-center text-primary">
+                <Icon class="w-5 h-5" />
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">{item.title}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{item.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

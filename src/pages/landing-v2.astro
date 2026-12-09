@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Hero from '../components/Hero.astro';
+import LiveScores from '../components/LiveScores.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import CitiesList from '../components/CitiesList.astro';
+import FAQSection, { DEFAULT_FAQS } from '../components/FAQSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  lang="bg"
+  type="product"
+  title={`Спортна IPTV BG — Първа лига и Шампионска лига в 4K | ${SITE_CONFIG.brandName}`}
+  description="Гледайте спорт на живо, премиум футбол и международни PPV събития в 4K 60fps с Anti-Freeze™ технология и 99.9% ъптайм от 5 EUR/мес."
+  faqs={DEFAULT_FAQS}
+>
+  <StickyHeader lang="bg" />
+  <main>
+    <Hero
+      lang="bg"
+      headline="Спортна IPTV България — Гледайте Премиум Футбол и Дербита в 4K 60fps"
+      subheadline="Специализирани сървъри с ниска латентност за Първа лига, Шампионска лига, международни PPV събития и спорт на живо. Anti-Freeze™ защита от 35 EUR/год."
+      badgeText="Спортен пакет 2026 • 4K 60fps & Нулев лаг"
+    />
+    <LiveScores lang="bg" />
+    <FeatureGrid lang="bg" />
+    <ReferralBanner lang="bg" />
+    <PricingCard lang="bg" />
+    <ProcessSteps lang="bg" />
+    <SupportedDevices lang="bg" />
+    <UserReviewsSection lang="bg" />
+    <CitiesList lang="bg" />
+    <FAQSection lang="bg" faqs={DEFAULT_FAQS} />
+    <ContactForm lang="bg" />
+  </main>
+  <Footer lang="bg" />
+  <ExitPopup lang="bg" />
+  <GroupsPopup lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+  <SocialPopup lang="bg" />
+</Layout>

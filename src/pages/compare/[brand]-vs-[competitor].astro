@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import CTASection from '../../components/CTASection.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { CheckCircle2, AlertTriangle, ShieldCheck, MessageCircle } from 'lucide-astro';
+import { SITE_CONFIG, COMPETITORS, buildWhatsAppLink, type CompetitorInfo } from '../../config/site';
+
+export function getStaticPaths() {
+  return COMPETITORS.map((competitor) => ({
+    params: {
+      brand: 'iptv-bulgaria',
+      competitor: competitor.slug,
+    },
+    props: { competitor },
+  }));
+}
+
+interface Props {
+  competitor: CompetitorInfo;
+}
+
+const { competitor } = Astro.props;
+
+const compareFaqs = [
+  {
+    question: `Защо IPTV Bulgaria е по-добра алтернатива на ${competitor.name}?`,
+    answer: `IPTV Bulgaria комбинира 4K Ultra HD стабилност, Anti-Freeze™ CDN балансиране, по-ниска годишна цена (35 EUR за 12 месеца) и директна WhatsApp поддръжка за под 60 секунди.`,
+  },
+  {
+    question: `Мога ли да премина от ${competitor.name} към IPTV Bulgaria на същия телевизор?`,
+    answer: `Да. Нужни са само 2 минути, за да въведете вашите нови M3U или Xtream Codes данни в TiviMate, IBO Player или IPTV Smarters на вашия Smart TV или Android Box.`,
+  },
+];
+
+const waHref = buildWhatsAppLink(
+  `Здравейте, сравних IPTV Bulgaria с ${competitor.name} и искам да активирам 12-месечен план (35 EUR).`
+);
+---
+
+<Layout
+  lang="bg"
+  type="product"
+  title={`IPTV Bulgaria срещу ${competitor.name} — Обективно Сравнение (2026) | ${SITE_CONFIG.brandName}`}
+  description={`Подробно техническо сравнение между ${SITE_CONFIG.brandName} и ${competitor.name}: 4K стабилност, Anti-Freeze™ защита, цени (от 5 EUR) и поддръжка.`}
+  faqs={compareFaqs}
+>
+  <StickyHeader lang="bg" />
+
+  <main class="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+    <nav class="text-xs text-zinc-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-primary transition-colors">Начало</a>
+      <span>/</span>
+      <span class="text-zinc-200 font-semibold">Сравнение: IPTV Bulgaria vs {competitor.name}</span>
+    </nav>
+
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+        <ShieldCheck class="w-3.5 h-3.5" />
+        Независим технически анализ 2026
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+        IPTV Bulgaria vs {competitor.name}
+      </h1>
+      <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+        Сравнихме скоростта на зареждане, 4K стабилността при натоварени спортни дербита, гъвкавостта на приложенията и цената спрямо <strong>{competitor.name}</strong> ({competitor.categoryBg}).
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-3xl border border-zinc-800 bg-zinc-900/75 backdrop-blur-md shadow-xl mb-14">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-zinc-800 bg-zinc-900">
+            <th class="p-5 font-bold text-zinc-300">Критерий за оценка</th>
+            <th class="p-5 font-extrabold text-primary bg-primary/10 border-x border-primary/20">
+              ★ {SITE_CONFIG.brandName} (Препоръчан)
+            </th>
+            <th class="p-5 font-bold text-zinc-400">{competitor.name}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800/80">
+          {competitor.comparisonRowsBg.map((row) => (
+            <tr class="even:bg-zinc-900/40">
+              <td class="p-5 font-semibold text-white">{row.feature}</td>
+              <td class="p-5 font-bold text-emerald-300 bg-primary/5 border-x border-primary/15">
+                <span class="inline-flex items-center gap-2">
+                  <CheckCircle2 class="w-4 h-4 text-primary shrink-0" />
+                  <span>{row.ours}</span>
+                </span>
+              </td>
+              <td class="p-5 text-zinc-400">{row.theirs}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-7 sm:p-9 mb-14">
+      <h2 class="text-2xl font-extrabold text-white mb-5 flex items-center gap-2">
+        <AlertTriangle class="w-5 h-5 text-amber-400" />
+        <span>Ключови ограничения, наблюдавани при {competitor.name}</span>
+      </h2>
+      <ul class="space-y-3 text-sm text-zinc-300">
+        {competitor.weaknessesBg.map((w) => (
+          <li class="flex items-start gap-2.5">
+            <span class="text-amber-400 font-bold mt-0.5">•</span>
+            <span>{w}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-7 pt-6 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-zinc-300">
+          Изпробвайте разликата в 4K качеството още днес с 24-часова гаранция (от 5 EUR/мес. или 35 EUR/год.).
+        </p>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-zinc-950 font-extrabold text-sm hover:bg-emerald-400 transition-colors shrink-0"
+        >
+          <MessageCircle class="w-4 h-4" />
+          <span>Премини към IPTV Bulgaria</span>
+        </a>
+      </div>
+    </div>
+
+    <PricingCard lang="bg" />
+    <CTASection lang="bg" />
+  </main>
+
+  <Footer lang="bg" />
+  <FloatingWhatsApp lang="bg" />
+</Layout>

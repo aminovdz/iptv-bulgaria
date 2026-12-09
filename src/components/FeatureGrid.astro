@@ -1,0 +1,102 @@
+---
+import { ShieldCheck, Tv, Calendar, Wifi, Zap, Headphones } from 'lucide-astro';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+
+const features = [
+  {
+    icon: ShieldCheck,
+    title: isEn ? 'Anti-Freeze™ Technology' : 'Anti-Freeze™ Технология',
+    description: isEn
+      ? 'Intelligent traffic balancing across high-speed European CDN servers for zero freezing and buffering during live derbies.'
+      : 'Интелигентно балансиране на трафика през високоскоростни европейски CDN сървъри за стрийминг без замръзване и буферинг по време на дерби мачове.',
+    badge: isEn ? 'Zero Buffering' : 'Нулев буферинг',
+  },
+  {
+    icon: Tv,
+    title: isEn ? '4K Ultra HD & 60fps Quality' : '4K Ultra HD & 60fps Качество',
+    description: isEn
+      ? 'Crystal-clear picture for live sports, premium football, international PPV events, and cinema releases with adaptive bitrate.'
+      : 'Кристално чиста картина за спорт на живо, премиум футбол, международни PPV събития и кино премиери с автоматична адаптация към вашия интернет.',
+    badge: isEn ? 'True 4K' : 'Истинско 4K',
+  },
+  {
+    icon: Calendar,
+    title: isEn ? 'Full EPG TV Guide' : 'Пълен EPG ТВ Справочник',
+    description: isEn
+      ? 'Real-time Electronic Program Guide and catch-up archive so you never miss a match or your favorite show.'
+      : 'Подробна електронна програма в реално време и функция за връщане на предавания, за да не пропускате нито един мач или любимо шоу.',
+    badge: isEn ? 'EPG + Catch-Up' : 'EPG + Архив',
+  },
+  {
+    icon: Wifi,
+    title: isEn ? '99.9% Server Uptime' : '99.9% Сървърен Ъптайм',
+    description: isEn
+      ? 'Redundant Tier-1 network infrastructure in Sofia, Frankfurt, and Amsterdam ensuring round-the-clock reliability.'
+      : 'Резервирана Tier-1 мрежова инфраструктура в София, Франкфурт и Амстердам, гарантираща непрекъсната работа денонощно.',
+    badge: 'SLA 99.9%',
+  },
+  {
+    icon: Zap,
+    title: isEn ? 'Instant Activation' : 'Мигновено Активиране',
+    description: isEn
+      ? 'Receive your M3U and Xtream Codes credentials directly on WhatsApp within 2 minutes — no technicians or contracts.'
+      : 'Получавате своите M3U и Xtream Codes данни директно в WhatsApp до 2 минути след поръчка — без чакане на техник и без договори.',
+    badge: isEn ? 'Under 2 Min' : 'До 2 минути',
+  },
+  {
+    icon: Headphones,
+    title: isEn ? '24/7 Bilingual Support' : '24/7 Българска Поддръжка',
+    description: isEn
+      ? 'Real specialists guide you step by step on Smart TV, Firestick, Apple TV, or Android Box in Bulgarian and English.'
+      : 'Реални специалисти ви помагат стъпка по стъпка с настройката на Smart TV, Firestick, Apple TV или Android Box по всяко време.',
+    badge: isEn ? 'Fast Reply' : 'Бърз отговор',
+  },
+];
+---
+
+<section id="features" class="py-16 sm:py-24 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+        {isEn ? 'Technical Superiority' : 'Технологично превъзходство'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+        {isEn
+          ? 'Why 1,485+ Users Choose IPTV Bulgaria'
+          : 'Защо над 1,485 потребители избират IPTV Bulgaria?'}
+      </h2>
+      <p class="text-zinc-400 text-base sm:text-lg">
+        {isEn
+          ? 'Built for maximum 4K stability, ultra-low latency live sports, and complete freedom on every device.'
+          : 'Създадохме платформа с фокус върху максимална 4K стабилност, ниска латентност за спорт на живо и пълна свобода на всяко устройство.'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div class="group backdrop-blur-md bg-zinc-900/75 border border-zinc-800/80 hover:border-primary/50 rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-zinc-950 transition-colors">
+                <Icon class="w-6 h-6" />
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-800/90 text-zinc-300 text-xs font-semibold">
+                {item.badge}
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">{item.title}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{item.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

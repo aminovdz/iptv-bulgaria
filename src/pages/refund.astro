@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+  title={`Политика за възстановяване на суми (24 часа) | ${SITE_CONFIG.brandName}`}
+  description={`Ясна 24-часова гаранция за възстановяване на сумата в ${SITE_CONFIG.brandName}.`}
+>
+  <StickyHeader />
+  <main class="max-w-4xl mx-auto px-4 py-16">
+    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-4">
+      Гаранция 24 часа
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
+      Политика за възстановяване на сумата (валидна само 24 часа)
+    </h1>
+    <div class="prose prose-invert max-w-none text-zinc-300 space-y-6 text-sm sm:text-base leading-relaxed">
+      <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-zinc-200">
+        <strong>Важно правило:</strong> Заявка за пълно възстановяване на сумата се приема и обработва{' '}
+        <strong class="text-amber-400">единствено в рамките на първите 24 часа</strong> от момента на активиране на вашия абонамент.
+      </div>
+      <h2 class="text-xl font-bold text-white">1. Срок за подаване на заявка</h2>
+      <p>
+        Поради дигиталния характер на услугата и незабавното генериране на сървърни ресурси, политиката за възстановяване важи строго до <strong>24 часа</strong> след получаване на вашите данни за достъп. След изтичането на 24-часовия прозорец суми не се възстановяват.
+      </p>
+      <h2 class="text-xl font-bold text-white">2. Как да поискате възстановяване в 24-часовия срок</h2>
+      <p>
+        Изпратете съобщение в WhatsApp или имейл до{' '}
+        <a href={`mailto:${SITE_CONFIG.contact.emailPrimary}`} class="text-primary underline">{SITE_CONFIG.contact.emailPrimary}</a> и{' '}
+        <a href={`mailto:${SITE_CONFIG.contact.emailSecondary}`} class="text-primary underline">{SITE_CONFIG.contact.emailSecondary}</a> с номера на вашата поръчка и описание на техническото затруднение, за да го разрешим или възстановим сумата незабавно.
+      </p>
+      <h2 class="text-xl font-bold text-white">3. Срок на обработка</h2>
+      <p>
+        Одобрените в 24-часовия период заявки се обработват в рамките на 1 до 3 работни дни.
+      </p>
+    </div>
+  </main>
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

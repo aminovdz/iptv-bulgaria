@@ -1,0 +1,101 @@
+---
+import { Tv, Flame, Cast, Smartphone, Monitor, Laptop } from 'lucide-astro';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+
+const devices = [
+  {
+    icon: Tv,
+    name: 'Smart TV (Samsung & LG)',
+    apps: 'IBO Player, Smart IPTV, DuplexPlay',
+    note: isEn ? 'Direct setup without external boxes.' : 'Директна настройка без външни боксове.',
+  },
+  {
+    icon: Flame,
+    name: 'Amazon Fire TV Stick',
+    apps: 'TiviMate, IPTV Smarters Pro',
+    note: isEn ? 'Ultra-fast 4K channel zapping.' : 'Ултра бързо превключване в 4K.',
+  },
+  {
+    icon: Cast,
+    name: 'Apple TV & iOS',
+    apps: 'GSE Smart IPTV, UHF, Smarters',
+    note: isEn ? 'Crystal HDR on iPhone, iPad & Apple TV.' : 'Кристален HDR на iPhone, iPad и Apple TV.',
+  },
+  {
+    icon: Smartphone,
+    name: isEn ? 'Android TV & Phones' : 'Android TV & Телефони',
+    apps: 'TiviMate, Televizo, OTT Navigator',
+    note: isEn ? 'Full Google TV and Nvidia Shield support.' : 'Пълна поддръжка на Google TV и Nvidia Shield.',
+  },
+  {
+    icon: Monitor,
+    name: 'MAG, Enigma2 & Formuler',
+    apps: 'Stalker Portal / MYTVOnline',
+    note: isEn ? 'Instant MAC activation and EPG sync.' : 'Мигновена MAC активация и EPG синхронизация.',
+  },
+  {
+    icon: Laptop,
+    name: 'Windows, macOS & Linux',
+    apps: 'VLC Media Player, IPTV Smarters Web',
+    note: isEn ? 'Watch directly from browser or desktop.' : 'Гледайте директно от браузър или десктоп.',
+  },
+];
+---
+
+<section class="py-16 sm:py-24 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold uppercase tracking-widest mb-3">
+        {isEn ? 'Full Compatibility' : 'Пълна съвместимост'}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+        {isEn
+          ? 'Watch on Every Device at Home or on the Go'
+          : 'Гледайте на всяко устройство у дома и в движение'}
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base">
+        {isEn
+          ? 'All you need is a stable internet connection (at least 15 Mbps for Full HD and 25 Mbps for 4K Ultra HD).'
+          : 'Единствено ви е необходима стабилна интернет връзка (поне 15 Mbps за Full HD и 25 Mbps за 4K Ultra HD).'}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {devices.map((dev) => {
+        const Icon = dev.icon;
+        return (
+          <div class="backdrop-blur-md bg-zinc-900/70 border border-zinc-800/80 hover:border-primary/40 rounded-2xl p-6 flex items-start gap-4 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary shrink-0">
+              <Icon class="w-6 h-6" />
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-1">{dev.name}</h3>
+              <p class="text-xs font-semibold text-emerald-400 mb-1.5">{dev.apps}</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">{dev.note}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="mt-10 rounded-3xl overflow-hidden border border-zinc-800/80 bg-zinc-900/50">
+      <img
+        src="/images/devices-showcase.svg"
+        alt={isEn
+          ? 'IPTV Bulgaria compatibility across Smart TV, Firestick, Tablet, PC, and Mobile devices'
+          : 'Съвместимост на IPTV Bulgaria със Smart TV, Firestick, таблет, компютър и смартфон'}
+        width="960"
+        height="400"
+        loading="lazy"
+        class="w-full h-auto block"
+      />
+    </div>
+  </div>
+</section>

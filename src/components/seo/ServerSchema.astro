@@ -1,0 +1,267 @@
+---
+// src/components/seo/ServerSchema.astro
+// Executed 100% on the server before the HTML is sent to the client.
+import { SITE_CONFIG, VERIFIED_REVIEWS, type Lang } from '../../config/site';
+
+interface MatchEvent {
+  id: string;
+  league: string;
+  status: string;
+  isLive: boolean;
+  startDate?: string;
+  homeTeam: { name: string; logo: string; score: string };
+  awayTeam: { name: string; logo: string; score: string };
+}
+
+interface Props {
+  type?: 'home' | 'product' | 'article' | 'city' | 'livescore';
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  url?: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  cityName?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  matches?: MatchEvent[];
+}
+
+const {
+  type = 'home',
+  lang = 'bg',
+  title = `${SITE_CONFIG.brandName} — Премиум 4K IPTV Стрийминг`,
+  description = 'Висококачествена 4K/FHD телевизия и спорт на живо с 99.9% ъптайм и Anti-Freeze™ технология без буферинг.',
+  url = Astro.url.href,
+  image = `${SITE_CONFIG.siteUrl}/images/og-cover.svg`,
+  datePublished,
+  dateModified,
+  authorName = lang === 'en' ? `${SITE_CONFIG.brandName} Editorial Team` : `${SITE_CONFIG.brandName} Редакционен екип`,
+  cityName,
+  faqs = [],
+  matches = [],
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : SITE_CONFIG.siteUrl;
+const isEn = lang === 'en';
+
+// 1. Organization & LocalBusiness Entity Graph (with PostalAddress)
+const organizationSchema = {
+  '@type': ['Organization', 'LocalBusiness'],
+  '@id': `${siteUrl}/#organization`,
+  name: SITE_CONFIG.brandName,
+  url: siteUrl,
+  email: SITE_CONFIG.contact.emailPrimary,
+  telephone: '+775644888',
+  priceRange: `${SITE_CONFIG.lowPrice} ${SITE_CONFIG.currency} - ${SITE_CONFIG.highPrice} ${SITE_CONFIG.currency}`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/images/logo.svg`,
+    caption: SITE_CONFIG.brandName,
+  },
+  image: image,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE_CONFIG.contact.streetAddress,
+    addressLocality: cityName || (isEn ? 'Sofia' : SITE_CONFIG.contact.locality),
+    postalCode: SITE_CONFIG.contact.postalCode,
+    addressCountry: 'BG',
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Bulgaria',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: SITE_CONFIG.contact.emailPrimary,
+      url: SITE_CONFIG.contact.whatsappUrl,
+      availableLanguage: ['Bulgarian', 'English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'technical support',
+      email: SITE_CONFIG.contact.emailSecondary,
+      url: SITE_CONFIG.contact.whatsappUrl,
+      availableLanguage: ['Bulgarian', 'English'],
+    },
+  ],
+  sameAs: [
+    SITE_CONFIG.contact.telegramUrl,
+    SITE_CONFIG.contact.whatsappChannelUrl,
+  ],
+};
+
+// 2. WebSite Schema
+const webSiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: siteUrl,
+  name: SITE_CONFIG.brandName,
+  inLanguage: isEn ? 'en-US' : 'bg-BG',
+  publisher: {
+    '@id': `${siteUrl}/#organization`,
+  },
+};
+
+// 3. Product & Service Schema with Verified AggregateRating & Synchronized Reviews (5.00 - 35.00 EUR)
+const productSchema = {
+  '@type': 'Product',
+  '@id': `${siteUrl}/#product`,
+  name: cityName
+    ? `${SITE_CONFIG.brandName} — ${cityName} 4K IPTV`
+    : `${title} - ${SITE_CONFIG.brandName}`,
+  image: image,
+  description: description,
+  brand: {
+    '@type': 'Brand',
+    name: SITE_CONFIG.brandName,
+  },
+  sku: 'IPTV-BG-PREM-2026',
+  mpn: 'CAST-BG-PREM-4K',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: SITE_CONFIG.rating.value,
+    reviewCount: SITE_CONFIG.rating.count,
+    bestRating: SITE_CONFIG.rating.best,
+    worstRating: SITE_CONFIG.rating.worst,
+  },
+  review: VERIFIED_REVIEWS.slice(0, 3).map((r) => ({
+    '@type': 'Review',
+    author: {
+      '@type': 'Person',
+      name: r.name,
+    },
+    datePublished: r.datePublished,
+    reviewBody: isEn ? r.textEn : r.textBg,
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: r.ratingValue,
+      bestRating: SITE_CONFIG.rating.best,
+      worstRating: SITE_CONFIG.rating.worst,
+    },
+  })),
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: SITE_CONFIG.currency,
+    lowPrice: SITE_CONFIG.lowPrice,
+    highPrice: SITE_CONFIG.highPrice,
+    offerCount: '4',
+    priceValidUntil: '2027-12-31',
+    availability: 'https://schema.org/InStock',
+    url: url,
+    seller: {
+      '@id': `${siteUrl}/#organization`,
+    },
+  },
+};
+
+// 4. BreadcrumbList Schema
+const normalizedUrl = url.replace(/\/$/, '');
+const homeUrl = isEn ? `${siteUrl}/en` : siteUrl;
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: isEn ? 'Home' : 'Начало',
+      item: homeUrl,
+    },
+    ...(normalizedUrl !== homeUrl
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: title,
+            item: url,
+          },
+        ]
+      : []),
+  ],
+};
+
+// 5. FAQPage Schema
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
+// 6. Article / BlogPosting Schema
+const articleSchema =
+  type === 'article'
+    ? {
+        '@type': 'BlogPosting',
+        headline: title,
+        description: description,
+        image: image,
+        inLanguage: isEn ? 'en-US' : 'bg-BG',
+        datePublished: datePublished || new Date().toISOString(),
+        dateModified: dateModified || new Date().toISOString(),
+        author: {
+          '@type': 'Person',
+          name: authorName,
+          jobTitle: isEn ? 'Streaming Technology Specialist' : 'Специалист по стрийминг технологии',
+        },
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+        },
+      }
+    : null;
+
+// 7. SportsEvent Schemas for Live Match Center
+const sportsEventsSchema =
+  type === 'livescore' && matches.length > 0
+    ? matches.map((m) => ({
+        '@type': 'SportsEvent',
+        name: `${m.homeTeam.name} vs ${m.awayTeam.name}`,
+        sport: 'Soccer',
+        startDate: m.startDate || new Date().toISOString(),
+        eventStatus: 'https://schema.org/EventScheduled',
+        location: {
+          '@type': 'VirtualLocation',
+          url: `${siteUrl}${isEn ? '/en/livescore' : '/livescore'}`,
+        },
+        competitor: [
+          { '@type': 'SportsTeam', name: m.homeTeam.name },
+          { '@type': 'SportsTeam', name: m.awayTeam.name },
+        ],
+        organizer: {
+          '@type': 'Organization',
+          name: m.league,
+        },
+      }))
+    : [];
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema,
+    webSiteSchema,
+    productSchema,
+    breadcrumbSchema,
+    ...(faqSchema ? [faqSchema] : []),
+    ...(articleSchema ? [articleSchema] : []),
+    ...sportsEventsSchema,
+  ],
+};
+---
+
+<!-- SERVER-SIDE INJECTED RAW JSON-LD SCRIPT IN <HEAD> -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schemaGraph)} />

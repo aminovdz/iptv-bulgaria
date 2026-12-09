@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { SITE_CONFIG } from '../../config/site';
+---
+
+<Layout
+  lang="en"
+  title={`Contact — 24/7 Support | ${SITE_CONFIG.brandName}`}
+  description={`Contact ${SITE_CONFIG.brandName} via WhatsApp, Telegram, or email (${SITE_CONFIG.contact.emailPrimary}, ${SITE_CONFIG.contact.emailSecondary}).`}
+>
+  <StickyHeader lang="en" />
+  <main>
+    <div class="pt-14 pb-2 px-4 text-center max-w-3xl mx-auto">
+      <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">Contact & 24/7 Technical Support</h1>
+      <p class="text-zinc-400 text-sm sm:text-base">
+        Always online for instant activation, Smart TV setup help, and support in Bulgarian and English.
+      </p>
+    </div>
+    <ContactForm lang="en" />
+  </main>
+  <Footer lang="en" />
+  <FloatingWhatsApp lang="en" />
+</Layout>

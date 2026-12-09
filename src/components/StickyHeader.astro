@@ -1,0 +1,168 @@
+---
+import { MessageCircle, Menu, X, Tv, Radio } from 'lucide-astro';
+import { SITE_CONFIG, buildWhatsAppLink, getAlternateUrl, type Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const homeHref = isEn ? '/en' : '/';
+const pathname = Astro.url.pathname;
+const bgHref = getAlternateUrl(pathname, 'bg');
+const enHref = getAlternateUrl(pathname, 'en');
+
+const whatsappHref = buildWhatsAppLink(
+  isEn
+    ? 'Hello, I am interested in a 24-hour IPTV Bulgaria trial.'
+    : 'Здравейте, интересувам се от 24-часов тест за IPTV Bulgaria.'
+);
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-xl bg-zinc-950/85 border-b border-zinc-800/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <a href={homeHref} class="flex items-center gap-3 group shrink-0" aria-label={SITE_CONFIG.brandName}>
+      <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-primary/40 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:border-primary transition-colors">
+        <Tv class="w-5 h-5 text-primary" />
+      </div>
+      <div class="flex flex-col">
+        <span class="font-extrabold text-white tracking-tight text-base leading-none">
+          IPTV <span class="text-primary">BULGARIA</span>
+        </span>
+        <span class="text-[10px] text-zinc-400 font-medium tracking-wider uppercase mt-0.5">
+          {isEn ? '4K Ultra HD Streaming' : '4K Ultra HD Стрийминг'}
+        </span>
+      </div>
+    </a>
+
+    <!-- Live Status Pill (Desktop) -->
+    <a
+      href={`${prefix}/livescore`}
+      class="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/15 transition-colors"
+    >
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <Radio class="w-3.5 h-3.5" />
+      <span>{isEn ? 'Servers Online • 99.9% Uptime' : 'Сървъри Онлайн • 99.9% Ъптайм'}</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-300">
+      <a href={`${homeHref}#features`} class="hover:text-primary transition-colors">
+        {isEn ? 'Features' : 'Предимства'}
+      </a>
+      <a href={`${homeHref}#pricing`} class="hover:text-primary transition-colors">
+        {isEn ? 'Pricing' : 'Планове'}
+      </a>
+      <a href={`${prefix}/livescore`} class="hover:text-primary transition-colors flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+        {isEn ? 'Live Scores' : 'Мачове на живо'}
+      </a>
+      <a href={`${prefix}/guides`} class="hover:text-primary transition-colors">
+        {isEn ? 'Guides' : 'Ръководства'}
+      </a>
+      <a href={`${prefix}/contact`} class="hover:text-primary transition-colors">
+        {isEn ? 'Contact' : 'Контакти'}
+      </a>
+    </nav>
+
+    <!-- Language Switcher + Primary CTA + Mobile Menu Toggle -->
+    <div class="flex items-center gap-2.5">
+      <div
+        class="inline-flex items-center rounded-full bg-zinc-900 border border-zinc-800 p-0.5 text-[11px] font-bold"
+        aria-label="Language switcher"
+      >
+        <a
+          href={bgHref}
+          hreflang="bg"
+          class={`px-2.5 py-1 rounded-full transition-colors ${
+            !isEn ? 'bg-primary text-zinc-950' : 'text-zinc-400 hover:text-white'
+          }`}
+        >
+          BG
+        </a>
+        <a
+          href={enHref}
+          hreflang="en"
+          class={`px-2.5 py-1 rounded-full transition-colors ${
+            isEn ? 'bg-primary text-zinc-950' : 'text-zinc-400 hover:text-white'
+          }`}
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-primary text-zinc-950 font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:bg-emerald-400 hover:scale-105 transition-all"
+      >
+        <MessageCircle class="w-4 h-4" />
+        <span class="hidden sm:inline">{isEn ? 'Order via WhatsApp' : 'Поръчай по WhatsApp'}</span>
+        <span class="sm:hidden">{isEn ? 'Order' : 'Поръчай'}</span>
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label={isEn ? 'Open menu' : 'Отвори менюто'}
+        aria-expanded="false"
+        class="md:hidden p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+      >
+        <Menu class="w-5 h-5" id="menu-icon-open" />
+        <X class="w-5 h-5 hidden" id="menu-icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-xl px-4 py-4 space-y-2">
+    <a href={`${homeHref}#features`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900 hover:text-primary">
+      {isEn ? 'Features' : 'Предимства'}
+    </a>
+    <a href={`${homeHref}#pricing`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900 hover:text-primary">
+      {isEn ? 'Pricing & Plans' : 'Цени и Планове'}
+    </a>
+    <a href={`${prefix}/livescore`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-400 hover:bg-zinc-900">
+      {isEn ? '🔴 Live Scores (Match Center)' : '🔴 Мачове на живо (Match Center)'}
+    </a>
+    <a href={`${prefix}/guides`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900 hover:text-primary">
+      {isEn ? 'Guides & Tutorials' : 'Ръководства и Статии'}
+    </a>
+    <a href={`${prefix}/referral`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900 hover:text-primary">
+      {isEn ? 'Free Month (Referral)' : 'Безплатен месец (Препоръчай)'}
+    </a>
+    <a href={`${prefix}/contact`} class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900 hover:text-primary">
+      {isEn ? 'Contact' : 'Контакти'}
+    </a>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden', isHidden);
+    closeIcon?.classList.toggle('hidden', !isHidden);
+    btn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    });
+  });
+</script>

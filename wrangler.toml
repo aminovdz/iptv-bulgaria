@@ -1,0 +1,4 @@
+name = "iptv-bulgaria"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+account_id = "dd027a8ac325744f5e49d5f7e5483948"

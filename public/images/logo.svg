@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none">
+  <rect width="44" height="44" x="2" y="2" rx="12" fill="#09090B" stroke="#10B981" stroke-width="2"/>
+  <path d="M17 14L33 24L17 34V14Z" fill="#10B981"/>
+  <circle cx="36" cy="12" r="4" fill="#DC2626"/>
+  <text x="56" y="30" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5">IPTV <tspan fill="#10B981">BULGARIA</tspan></text>
+</svg>

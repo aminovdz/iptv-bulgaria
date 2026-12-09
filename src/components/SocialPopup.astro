@@ -1,0 +1,89 @@
+---
+import { CheckCircle2, X } from 'lucide-astro';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'bg' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<div
+  id="social-proof-toast"
+  class="fixed bottom-5 left-4 z-40 hidden max-w-xs rounded-2xl backdrop-blur-xl bg-zinc-900/95 border border-zinc-800 p-4 shadow-2xl"
+  role="status"
+  aria-live="polite"
+>
+  <div class="flex items-start gap-3">
+    <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+      <CheckCircle2 class="w-5 h-5" />
+    </div>
+    <div class="flex-1 min-w-0">
+      <p id="social-proof-text" class="text-xs font-medium text-zinc-200 leading-snug"></p>
+      <p class="text-[11px] text-primary font-semibold mt-1">
+        {isEn ? 'Verified activation • 4K' : 'Потвърдено активиране • 4K'}
+      </p>
+    </div>
+    <button
+      id="social-proof-close"
+      type="button"
+      aria-label={isEn ? 'Close notification' : 'Затвори известието'}
+      class="text-zinc-500 hover:text-white transition-colors"
+    >
+      <X class="w-3.5 h-3.5" />
+    </button>
+  </div>
+</div>
+
+<script define:vars={{ isEn }}>
+  const SOCIAL_KEY = 'iptvbg_social_toast_ts';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const toast = document.getElementById('social-proof-toast');
+  const textEl = document.getElementById('social-proof-text');
+  const closeBtn = document.getElementById('social-proof-close');
+
+  const eventsBg = [
+    'Тодор от София току-що активира 12-месечен абонамент (35 EUR) преди 4 минути',
+    'Мария от Пловдив току-що активира 12-месечен абонамент (35 EUR) преди 7 минути',
+    'Калоян от Варна току-що активира 6-месечен абонамент (20 EUR) преди 2 минути',
+    'Димитър от Бургас току-що активира 12-месечен абонамент (35 EUR) преди 9 минути',
+    'Александър от Русе току-що активира 12-месечен абонамент (35 EUR) преди 5 минути',
+  ];
+
+  const eventsEn = [
+    'Todor from Sofia just activated a 12-month subscription (35 EUR) 4 minutes ago',
+    'Maria from Plovdiv just activated a 12-month subscription (35 EUR) 7 minutes ago',
+    'Kaloyan from Varna just activated a 6-month subscription (20 EUR) 2 minutes ago',
+    'Dimitar from Burgas just activated a 12-month subscription (35 EUR) 9 minutes ago',
+    'Aleksandar from Ruse just activated a 12-month subscription (35 EUR) 5 minutes ago',
+  ];
+
+  function canShowSocial() {
+    try {
+      const last = Number(localStorage.getItem(SOCIAL_KEY) || 0);
+      return Date.now() - last > DAY_MS;
+    } catch {
+      return false;
+    }
+  }
+
+  setTimeout(() => {
+    if (!toast || !textEl || !canShowSocial()) return;
+    try {
+      localStorage.setItem(SOCIAL_KEY, String(Date.now()));
+    } catch {}
+    const pool = isEn ? eventsEn : eventsBg;
+    textEl.textContent = pool[Math.floor(Math.random() * pool.length)];
+    toast.classList.remove('hidden');
+
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 9000);
+  }, 6000);
+
+  closeBtn?.addEventListener('click', () => {
+    toast?.classList.add('hidden');
+  });
+</script>
