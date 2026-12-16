@@ -1,6 +1,6 @@
 ---
-title: "Bulsatcom IPTV и Модерни 4K Алтернативи за Smart TV (2026 Пълно Ръководство)"
-description: "Как работи Bulsatcom IPTV на Smart TV и как да изберете по-гъвкава 4K алтернатива без договор от 5 EUR с Anti-Freeze™ технология и мигновено активиране."
+title: "Bulsatcom IPTV Цена и Модерни 4K Алтернативи за Smart TV (2026)"
+description: "Сравнете Bulsatcom IPTV цена с гъвкава 4K алтернатива без договор: 5 EUR/мес. или 35 EUR/год. с Anti-Freeze™ технология, EPG и 24ч. гаранция."
 lang: "bg"
 pubDate: 2026-11-18
 modDate: 2026-12-09
