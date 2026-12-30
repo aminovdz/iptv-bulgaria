@@ -90,7 +90,7 @@ export const SITE_CONFIG = {
   contact: {
     emailPrimary: 'contact@iptv-bg.cloud',
     emailSecondary: 'support@castvera.com',
-    whatsappUrl: 'https://wa.me/775644888',
+    whatsappUrl: 'https://wa.me/18036582620',
     whatsappDisplay: '+775644888',
     whatsappChannelUrl: 'https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v',
     telegramUrl: 'https://t.me/castvera_com',
